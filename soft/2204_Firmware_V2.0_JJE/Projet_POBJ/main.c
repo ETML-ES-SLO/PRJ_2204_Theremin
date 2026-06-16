@@ -176,7 +176,7 @@ void main(void)
             // À 30 cm -> 30 * 4 + 110 = 230 (Fréquence grave, max 230, reste sous 255 !)
             uint16_t calcul_pr2 = (distance_actuelle * 4) + 110;
             
-            // Sécurité absolue (clamping) : on bride logiciellement les valeurs
+            // Sécurité de dépassement
             if (calcul_pr2 < 110) 
             {
                 calcul_pr2 = 110;
@@ -186,7 +186,7 @@ void main(void)
                 calcul_pr2 = 240;
             }
             
-            PR2 = (uint8_t)calcul_pr2; // Transfert final sans aucun risque de wrap-around
+            PR2 = (uint8_t)calcul_pr2; 
         } 
         else 
         {

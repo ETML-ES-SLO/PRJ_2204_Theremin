@@ -6,21 +6,21 @@
 void Init_Hardware(void) 
 {
     // --- OSCILLATEUR (8 MHz) ---
-    OSCCONbits.IRCF = 0b111;  
-    OSCCONbits.SCS = 0b00;  
-    while(!OSCCONbits.IOFS);
+    OSCCONbits.IRCF = 0b111; //Fréquence à 8MHz
+    OSCCONbits.SCS = 0b00; //Source horloge : oscillateur timer 1
+    while(!OSCCONbits.IOFS); //Sécurité : attend que l'horloge se stabilise
     
     // --- CORRECTIF USB (Libère RC4) ---
-    UCONbits.USBEN = 0;  
-    UCFGbits.UTRDIS = 1; 
+    UCONbits.USBEN = 0;  //Désactive l'USB
+    UCFGbits.UTRDIS = 1; //Désactive l'USB sur la patte RC4
     
     // --- GPIO & NUMÉRIQUE ---
-    ADCON1 = 0x0F; 
-    CMCON = 0x07;              
+    ADCON1 = 0x0F; //Configure IO en numérique
+    CMCON = 0x07;  //Eteint les comparateurs
     
     // Config de la LED
-    TRISEbits.TRISE2 = 0; 
-    LED_DS1 = 0;          
+    TRISEbits.TRISE2 = 0; //LED en SORTIE
+    LED_DS1 = 0;          //LED à l'état BAS
     
     // Config du capteur Ultrason Horizontal
     TRISCbits.TRISC0 = 0; // TRIG_H en SORTIE
@@ -40,10 +40,19 @@ void Init_Hardware(void)
 
     // --- TIMERS ---
     // Timer 1 (Chronomètre pour les ultrasons)
+    // 1....... : Mode 16 bits activé (lecture/écriture synchronisée)
+    // .01..... : Prescaler 1:4 (Horloge 500 kHz -> 1 tick = 2 µs)
+    // .......0 : Source d'horloge interne (Fosc/4)
+    // ........1 : Timer 1 ON (Démarre le comptage)
     T1CON = 0b10100001; 
     
     // Timer 2 (Génération Audio avec Prescaler 1:16)
+    // .0000... : Postscaler 1:1 (Aucune division supplémentaire)
+    // .....1.. : Timer 2 ON (Démarre le comptage)
+    // ......10 : Prescaler 1:16 (Ralentit l'horloge)
     T2CON = 0b00000110; 
+    
+    //Registre pour déterminer la fréquence de l'interruption
     PR2 = 150;          
     
     // --- CONFIGURATION CRITIQUE DES INTERRUPTIONS ---
