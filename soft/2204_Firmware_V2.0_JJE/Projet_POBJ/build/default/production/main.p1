@@ -16,46 +16,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 "4492
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 4492: extern volatile PIR1bits_t PIR1bits __attribute__((address(0xF9E)));
 [v _PIR1bits `VS177 ~T0 @X0 0 e@3998 ]
-"6338
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6338:     struct {
-[s S260 :4 `uc 1 :2 `uc 1 :2 `uc 1 ]
-[n S260 . CCP1M DC1B P1M ]
-"6343
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6343:     struct {
-[s S261 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S261 . CCP1M0 CCP1M1 CCP1M2 CCP1M3 DC1B0 DC1B1 P1M0 P1M1 ]
-"6337
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6337: typedef union {
-[u S259 `S260 1 `S261 1 ]
-[n S259 . . . ]
-"6354
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6354: extern volatile CCP1CONbits_t CCP1CONbits __attribute__((address(0xFBD)));
-[v _CCP1CONbits `VS259 ~T0 @X0 0 e@4029 ]
-"6503
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6503: extern volatile unsigned char CCPR1H __attribute__((address(0xFBF)));
-[v _CCPR1H `Vuc ~T0 @X0 0 e@4031 ]
-"6496
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6496: extern volatile unsigned char CCPR1L __attribute__((address(0xFBE)));
-[v _CCPR1L `Vuc ~T0 @X0 0 e@4030 ]
-"4390
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 4390:     struct {
-[s S175 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S175 . TMR1IE TMR2IE CCP1IE SSPIE TXIE RCIE ADIE SPPIE ]
-"4400
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 4400:     struct {
-[s S176 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S176 . . TX1IE RC1IE . PSPIE ]
-"4389
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 4389: typedef union {
-[u S174 `S175 1 `S176 1 ]
-[n S174 . . . ]
-"4408
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 4408: extern volatile PIE1bits_t PIE1bits __attribute__((address(0xF9D)));
-[v _PIE1bits `VS174 ~T0 @X0 0 e@3997 ]
-"6327
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 6327: extern volatile unsigned char CCP1CON __attribute__((address(0xFBD)));
-[v _CCP1CON `Vuc ~T0 @X0 0 e@4029 ]
-"3191
+"59 ./hardware.h
+[; ;./hardware.h: 59: void DAC_Write(uint8_t valeur);
+[v _DAC_Write `(v ~T0 @X0 0 ef1`uc ]
+"3191 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 3191:     struct {
 [s S133 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S133 . LATC0 LATC1 LATC2 . LATC6 LATC7 ]
@@ -74,9 +38,39 @@ Version 4.0 HI-TECH Software Intermediate Code
 "12 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\builtins.h
 [v __delay `JF202 ~T0 @X0 0 e ]
 [p i __delay ]
+"2569 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2569:     struct {
+[s S111 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S111 . RC0 RC1 RC2 . RC4 RC5 RC6 RC7 ]
+"2579
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2579:     struct {
+[s S112 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S112 . T1OSO T1OSI CCP1 . TX RX ]
+"2587
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2587:     struct {
+[s S113 :1 `uc 1 :1 `uc 1 :1 `uc 1 :3 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S113 . T13CKI . P1A . CK DT ]
+"2595
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2595:     struct {
+[s S114 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S114 . . CCP2 PA1 ]
+"2600
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2600:     struct {
+[s S115 :1 `uc 1 :1 `uc 1 ]
+[n S115 . . PA2 ]
+"2568
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2568: typedef union {
+[u S110 `S111 1 `S112 1 `S113 1 `S114 1 `S115 1 ]
+[n S110 . . . . . . ]
+"2605
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 2605: extern volatile PORTCbits_t PORTCbits __attribute__((address(0xF82)));
+[v _PORTCbits `VS110 ~T0 @X0 0 e@3970 ]
+"7518
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 7518: extern volatile unsigned short TMR1 __attribute__((address(0xFCE)));
+[v _TMR1 `Vus ~T0 @X0 0 e@4046 ]
 [p mainexit ]
-"57 ./hardware.h
-[; ;./hardware.h: 57: void Init_Hardware(void);
+"58 ./hardware.h
+[; ;./hardware.h: 58: void Init_Hardware(void);
 [v _Init_Hardware `(v ~T0 @X0 0 ef ]
 "3381 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 3381:     struct {
@@ -93,6 +87,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "3392
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 3392: extern volatile LATEbits_t LATEbits __attribute__((address(0xF8D)));
 [v _LATEbits `VS138 ~T0 @X0 0 e@3981 ]
+"7298
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 7298: extern volatile unsigned char PR2 __attribute__((address(0xFCB)));
+[v _PR2 `Vuc ~T0 @X0 0 e@4043 ]
 "54 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc\pic18f4550.h: 54: __asm("SPPDATA equ 0F62h");
 [; <" SPPDATA equ 0F62h ;# ">
@@ -659,236 +656,302 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i _mesure_prete
 -> -> 0 `i `uc
 ]
-[v $root$_ISR `(v ~T0 @X0 0 e ]
+"76
+[; ;main.c: 76: volatile uint8_t amplitude_audio = 0;
+[v _amplitude_audio `Vuc ~T0 @X0 1 e ]
+[i _amplitude_audio
+-> -> 0 `i `uc
+]
+"77
+[; ;main.c: 77: volatile uint16_t distance_actuelle = 0;
+[v _distance_actuelle `Vus ~T0 @X0 1 e ]
+[i _distance_actuelle
+-> -> 0 `i `us
+]
 "78
-[; ;main.c: 78: void __attribute__((picinterrupt(("")))) ISR(void)
+[; ;main.c: 78: volatile uint8_t son_active = 0;
+[v _son_active `Vuc ~T0 @X0 1 e ]
+[i _son_active
+-> -> 0 `i `uc
+]
+[v $root$_ISR `(v ~T0 @X0 0 e ]
+"83
+[; ;main.c: 83: void __attribute__((picinterrupt(("")))) ISR(void)
 [v _ISR `(v ~T36 @X0 1 ef ]
-"79
-[; ;main.c: 79: {
+"84
+[; ;main.c: 84: {
 {
 [e :U _ISR ]
 [f ]
-"81
-[; ;main.c: 81:     if (PIR1bits.CCP1IF)
-[e $ ! != -> . . _PIR1bits 0 2 `i -> 0 `i 370  ]
-"82
-[; ;main.c: 82:     {
-{
-"83
-[; ;main.c: 83:         PIR1bits.CCP1IF = 0;
-[e = . . _PIR1bits 0 2 -> -> 0 `i `uc ]
+"85
+[; ;main.c: 85:     if (PIR1bits.TMR2IF)
+[e $ ! != -> . . _PIR1bits 0 1 `i -> 0 `i 370  ]
 "86
-[; ;main.c: 86:         if (CCP1CONbits.CCP1M0 == 1)
-[e $ ! == -> . . _CCP1CONbits 1 0 `i -> 1 `i 371  ]
+[; ;main.c: 86:     {
+{
 "87
-[; ;main.c: 87:         {
-{
-"88
-[; ;main.c: 88:             temps_depart = ((uint16_t)CCPR1H << 8) | CCPR1L;
-[e = _temps_depart -> | << -> -> _CCPR1H `us `ui -> 8 `i -> _CCPR1L `ui `us ]
+[; ;main.c: 87:         PIR1bits.TMR2IF = 0;
+[e = . . _PIR1bits 0 1 -> -> 0 `i `uc ]
+"89
+[; ;main.c: 89:         if (son_active)
+[e $ ! != -> _son_active `i -> 0 `i 371  ]
 "90
-[; ;main.c: 90:             PIE1bits.CCP1IE = 0;
-[e = . . _PIE1bits 0 2 -> -> 0 `i `uc ]
-"91
-[; ;main.c: 91:             CCP1CON = 0b00000100;
-[e = _CCP1CON -> -> 4 `i `uc ]
-"92
-[; ;main.c: 92:             PIR1bits.CCP1IF = 0;
-[e = . . _PIR1bits 0 2 -> -> 0 `i `uc ]
-"93
-[; ;main.c: 93:             PIE1bits.CCP1IE = 1;
-[e = . . _PIE1bits 0 2 -> -> 1 `i `uc ]
-"94
-[; ;main.c: 94:         }
-}
-[e $U 372  ]
-"96
-[; ;main.c: 96:         else
-[e :U 371 ]
-"97
-[; ;main.c: 97:         {
+[; ;main.c: 90:         {
 {
+"92
+[; ;main.c: 92:             static uint8_t etat_onde = 0;
+[v F3546 `uc ~T0 @X0 1 s etat_onde ]
+[i F3546
+-> -> 0 `i `uc
+]
+"94
+[; ;main.c: 94:             if (etat_onde == 0)
+[e $ ! == -> F3546 `i -> 0 `i 372  ]
+"95
+[; ;main.c: 95:             {
+{
+"96
+[; ;main.c: 96:                 DAC_Write(255);
+[e ( _DAC_Write (1 -> -> 255 `i `uc ]
+"97
+[; ;main.c: 97:                 etat_onde = 1;
+[e = F3546 -> -> 1 `i `uc ]
 "98
-[; ;main.c: 98:             temps_fin = ((uint16_t)CCPR1H << 8) | CCPR1L;
-[e = _temps_fin -> | << -> -> _CCPR1H `us `ui -> 8 `i -> _CCPR1L `ui `us ]
-"99
-[; ;main.c: 99:             mesure_prete = 1;
-[e = _mesure_prete -> -> 1 `i `uc ]
-"101
-[; ;main.c: 101:             PIE1bits.CCP1IE = 0;
-[e = . . _PIE1bits 0 2 -> -> 0 `i `uc ]
-"102
-[; ;main.c: 102:             CCP1CON = 0b00000101;
-[e = _CCP1CON -> -> 5 `i `uc ]
-"103
-[; ;main.c: 103:             PIR1bits.CCP1IF = 0;
-[e = . . _PIR1bits 0 2 -> -> 0 `i `uc ]
-"104
-[; ;main.c: 104:             PIE1bits.CCP1IE = 1;
-[e = . . _PIE1bits 0 2 -> -> 1 `i `uc ]
-"105
-[; ;main.c: 105:         }
+[; ;main.c: 98:             }
 }
+[e $U 373  ]
+"99
+[; ;main.c: 99:             else
 [e :U 372 ]
+"100
+[; ;main.c: 100:             {
+{
+"101
+[; ;main.c: 101:                 DAC_Write(0);
+[e ( _DAC_Write (1 -> -> 0 `i `uc ]
+"102
+[; ;main.c: 102:                 etat_onde = 0;
+[e = F3546 -> -> 0 `i `uc ]
+"103
+[; ;main.c: 103:             }
+}
+[e :U 373 ]
+"104
+[; ;main.c: 104:         }
+}
+[e $U 374  ]
+"105
+[; ;main.c: 105:         else
+[e :U 371 ]
 "106
-[; ;main.c: 106:     }
+[; ;main.c: 106:         {
+{
+"107
+[; ;main.c: 107:             DAC_Write(0);
+[e ( _DAC_Write (1 -> -> 0 `i `uc ]
+"108
+[; ;main.c: 108:         }
+}
+[e :U 374 ]
+"109
+[; ;main.c: 109:     }
 }
 [e :U 370 ]
-"107
-[; ;main.c: 107: }
+"110
+[; ;main.c: 110: }
 [e :UE 369 ]
 }
-"112
-[; ;main.c: 112: void envoyer_trigger(void)
-[v _envoyer_trigger `(v ~T0 @X0 1 ef ]
-"113
-[; ;main.c: 113: {
-{
-[e :U _envoyer_trigger ]
-[f ]
-"114
-[; ;main.c: 114:     LATCbits.LATC0 = 1;
-[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
 "115
-[; ;main.c: 115:     _delay((unsigned long)((10)*(8000000/4000000.0)));
-[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 8000000 `l `d .4000000.0 `ul ]
+[; ;main.c: 115: uint16_t Mesurer_Distance_Horizontal(void)
+[v _Mesurer_Distance_Horizontal `(us ~T0 @X0 1 ef ]
 "116
-[; ;main.c: 116:     LATCbits.LATC0 = 0;
-[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+[; ;main.c: 116: {
+{
+[e :U _Mesurer_Distance_Horizontal ]
+[f ]
 "117
-[; ;main.c: 117: }
-[e :UE 373 ]
+[; ;main.c: 117:     uint16_t timeout;
+[v _timeout `us ~T0 @X0 1 a ]
+"120
+[; ;main.c: 120:     LATCbits.LATC0 = 1;
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+"121
+[; ;main.c: 121:     _delay((unsigned long)((10)*(8000000/4000000.0)));
+[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 8000000 `l `d .4000000.0 `ul ]
+"122
+[; ;main.c: 122:     LATCbits.LATC0 = 0;
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+"125
+[; ;main.c: 125:     timeout = 0;
+[e = _timeout -> -> 0 `i `us ]
+"126
+[; ;main.c: 126:     while(PORTCbits.RC4 == 0)
+[e $U 376  ]
+[e :U 377 ]
+"127
+[; ;main.c: 127:     {
+{
+"128
+[; ;main.c: 128:         timeout++;
+[e ++ _timeout -> -> 1 `i `us ]
+"129
+[; ;main.c: 129:         if(timeout > 8000)
+[e $ ! > -> _timeout `ui -> -> 8000 `i `ui 379  ]
+"130
+[; ;main.c: 130:         {
+{
+"131
+[; ;main.c: 131:             return 0;
+[e ) -> -> 0 `i `us ]
+[e $UE 375  ]
+"132
+[; ;main.c: 132:         }
+}
+[e :U 379 ]
+"133
+[; ;main.c: 133:     }
+}
+[e :U 376 ]
+"126
+[; ;main.c: 126:     while(PORTCbits.RC4 == 0)
+[e $ == -> . . _PORTCbits 0 4 `i -> 0 `i 377  ]
+[e :U 378 ]
+"136
+[; ;main.c: 136:     TMR1 = 0;
+[e = _TMR1 -> -> 0 `i `us ]
+"137
+[; ;main.c: 137:     PIR1bits.TMR1IF = 0;
+[e = . . _PIR1bits 0 0 -> -> 0 `i `uc ]
+"140
+[; ;main.c: 140:     while(PORTCbits.RC4 == 1)
+[e $U 380  ]
+[e :U 381 ]
+"141
+[; ;main.c: 141:     {
+{
+"143
+[; ;main.c: 143:         if(PIR1bits.TMR1IF == 1)
+[e $ ! == -> . . _PIR1bits 0 0 `i -> 1 `i 383  ]
+"144
+[; ;main.c: 144:         {
+{
+"145
+[; ;main.c: 145:             return 0;
+[e ) -> -> 0 `i `us ]
+[e $UE 375  ]
+"146
+[; ;main.c: 146:         }
+}
+[e :U 383 ]
+"147
+[; ;main.c: 147:     }
+}
+[e :U 380 ]
+"140
+[; ;main.c: 140:     while(PORTCbits.RC4 == 1)
+[e $ == -> . . _PORTCbits 0 4 `i -> 1 `i 381  ]
+[e :U 382 ]
+"152
+[; ;main.c: 152:     return (TMR1 / 29);
+[e ) -> / -> _TMR1 `ui -> -> 29 `i `ui `us ]
+[e $UE 375  ]
+"153
+[; ;main.c: 153: }
+[e :UE 375 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"122
-[; ;main.c: 122: void main(void)
+"158
+[; ;main.c: 158: void main(void)
 [v _main `(v ~T0 @X0 1 ef ]
-"123
-[; ;main.c: 123: {
+"159
+[; ;main.c: 159: {
 {
 [e :U _main ]
 [f ]
-"124
-[; ;main.c: 124:     Init_Hardware();
+"160
+[; ;main.c: 160:     Init_Hardware();
 [e ( _Init_Hardware ..  ]
-"126
-[; ;main.c: 126:     uint16_t duree_ticks = 0;
-[v _duree_ticks `us ~T0 @X0 1 a ]
-[e = _duree_ticks -> -> 0 `i `us ]
-"127
-[; ;main.c: 127:     float distance_cm = 0;
-[v _distance_cm `f ~T0 @X0 1 a ]
-[e = _distance_cm -> -> 0 `i `f ]
-"128
-[; ;main.c: 128:     uint8_t amplitude = 0;
-[v _amplitude `uc ~T0 @X0 1 a ]
-[e = _amplitude -> -> 0 `i `uc ]
-"130
-[; ;main.c: 130:     while(1)
-[e :U 376 ]
-"131
-[; ;main.c: 131:     {
-{
-"132
-[; ;main.c: 132:         mesure_prete = 0;
-[e = _mesure_prete -> -> 0 `i `uc ]
-"133
-[; ;main.c: 133:         envoyer_trigger();
-[e ( _envoyer_trigger ..  ]
-"137
-[; ;main.c: 137:         _delay((unsigned long)((60)*(8000000/4000.0)));
-[e ( __delay (1 -> * -> -> 60 `i `d / -> -> 8000000 `l `d .4000.0 `ul ]
-"141
-[; ;main.c: 141:         if (mesure_prete == 1)
-[e $ ! == -> _mesure_prete `i -> 1 `i 378  ]
-"142
-[; ;main.c: 142:         {
-{
-"144
-[; ;main.c: 144:             if (temps_fin >= temps_depart)
-[e $ ! >= -> _temps_fin `ui -> _temps_depart `ui 379  ]
-"145
-[; ;main.c: 145:             {
-{
-"146
-[; ;main.c: 146:                 duree_ticks = temps_fin - temps_depart;
-[e = _duree_ticks -> - -> _temps_fin `ui -> _temps_depart `ui `us ]
-"147
-[; ;main.c: 147:             }
-}
-[e $U 380  ]
-"148
-[; ;main.c: 148:             else
-[e :U 379 ]
-"149
-[; ;main.c: 149:             {
-{
-"150
-[; ;main.c: 150:                 duree_ticks = (65535 - temps_depart) + temps_fin;
-[e = _duree_ticks -> + - -> 65535 `l -> _temps_depart `l -> _temps_fin `l `us ]
-"151
-[; ;main.c: 151:             }
-}
-[e :U 380 ]
-"157
-[; ;main.c: 157:             distance_cm = (float)duree_ticks / 29.0f;
-[e = _distance_cm / -> _duree_ticks `f -> .29.0 `f ]
-"161
-[; ;main.c: 161:             if (distance_cm >= 2 && distance_cm <= 15)
-[e $ ! && >= _distance_cm -> -> 2 `i `f <= _distance_cm -> -> 15 `i `f 381  ]
 "162
-[; ;main.c: 162:             {
-{
+[; ;main.c: 162:     while(1)
+[e :U 386 ]
 "163
-[; ;main.c: 163:                 LATEbits.LATE2 = 1;
-[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
-"164
-[; ;main.c: 164:             }
-}
-[e $U 382  ]
+[; ;main.c: 163:     {
+{
 "165
-[; ;main.c: 165:             else
-[e :U 381 ]
-"166
-[; ;main.c: 166:             {
-{
-"167
-[; ;main.c: 167:                 LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+[; ;main.c: 165:         distance_actuelle = Mesurer_Distance_Horizontal();
+[e = _distance_actuelle ( _Mesurer_Distance_Horizontal ..  ]
 "168
-[; ;main.c: 168:             }
-}
-[e :U 382 ]
+[; ;main.c: 168:         if (distance_actuelle >= 2 && distance_actuelle <= 30)
+[e $ ! && >= -> _distance_actuelle `ui -> -> 2 `i `ui <= -> _distance_actuelle `ui -> -> 30 `i `ui 388  ]
 "169
-[; ;main.c: 169:         }
-}
-[e $U 383  ]
-"170
-[; ;main.c: 170:         else
-[e :U 378 ]
-"171
-[; ;main.c: 171:         {
+[; ;main.c: 169:         {
 {
-"174
-[; ;main.c: 174:             LATEbits.LATE2 = 1;
+"170
+[; ;main.c: 170:             son_active = 1;
+[e = _son_active -> -> 1 `i `uc ]
+"171
+[; ;main.c: 171:             LATEbits.LATE2 = 1;
 [e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
-"175
-[; ;main.c: 175:             _delay((unsigned long)((10)*(8000000/4000.0)));
-[e ( __delay (1 -> * -> -> 10 `i `d / -> -> 8000000 `l `d .4000.0 `ul ]
-"176
-[; ;main.c: 176:             LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
 "177
-[; ;main.c: 177:         }
+[; ;main.c: 177:             uint16_t calcul_pr2 = (distance_actuelle * 4) + 110;
+[v _calcul_pr2 `us ~T0 @X0 1 a ]
+[e = _calcul_pr2 -> + * -> _distance_actuelle `ui -> -> 4 `i `ui -> -> 110 `i `ui `us ]
+"180
+[; ;main.c: 180:             if (calcul_pr2 < 110)
+[e $ ! < -> _calcul_pr2 `ui -> -> 110 `i `ui 389  ]
+"181
+[; ;main.c: 181:             {
+{
+"182
+[; ;main.c: 182:                 calcul_pr2 = 110;
+[e = _calcul_pr2 -> -> 110 `i `us ]
+"183
+[; ;main.c: 183:             }
 }
-[e :U 383 ]
-"178
-[; ;main.c: 178:     }
+[e :U 389 ]
+"184
+[; ;main.c: 184:             if (calcul_pr2 > 240)
+[e $ ! > -> _calcul_pr2 `ui -> -> 240 `i `ui 390  ]
+"185
+[; ;main.c: 185:             {
+{
+"186
+[; ;main.c: 186:                 calcul_pr2 = 240;
+[e = _calcul_pr2 -> -> 240 `i `us ]
+"187
+[; ;main.c: 187:             }
 }
-[e :U 375 ]
-[e $U 376  ]
-[e :U 377 ]
-"179
-[; ;main.c: 179: }
-[e :UE 374 ]
+[e :U 390 ]
+"189
+[; ;main.c: 189:             PR2 = (uint8_t)calcul_pr2;
+[e = _PR2 -> _calcul_pr2 `uc ]
+"190
+[; ;main.c: 190:         }
+}
+[e $U 391  ]
+"191
+[; ;main.c: 191:         else
+[e :U 388 ]
+"192
+[; ;main.c: 192:         {
+{
+"193
+[; ;main.c: 193:             son_active = 0;
+[e = _son_active -> -> 0 `i `uc ]
+"194
+[; ;main.c: 194:             LATEbits.LATE2 = 0;
+[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+"195
+[; ;main.c: 195:         }
+}
+[e :U 391 ]
+"196
+[; ;main.c: 196:     }
+}
+[e :U 385 ]
+[e $U 386  ]
+[e :U 387 ]
+"197
+[; ;main.c: 197: }
+[e :UE 384 ]
 }

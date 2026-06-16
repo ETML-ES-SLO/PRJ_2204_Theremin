@@ -10,87 +10,84 @@ void Init_Hardware(void)
     OSCCONbits.SCS = 0b00;  
     while(!OSCCONbits.IOFS);
     
+    // --- CORRECTIF USB (Libère RC4) ---
+    UCONbits.USBEN = 0;  
+    UCFGbits.UTRDIS = 1; 
+    
     // --- GPIO & NUMÉRIQUE ---
-    ADCON1 = 0x0F; // Tout en numérique par défaut       
-    CMCON = 0x07;             
+    ADCON1 = 0x0F; 
+    CMCON = 0x07;              
     
-    // Config de la LED de test et des broches de batterie
-    TRISEbits.TRISE2 = 0; // RE2 configuré en SORTIE
-    LED_DS1 = 0;          // On s'assure qu'elle est éteinte au départ        
-    
-    TRISEbits.TRISE1 = 0; // LED_BAT_RED en sortie
-    TRISEbits.TRISE0 = 0; // LED_BAT_GRN en sortie 
-    TRISAbits.TRISA0 = 0; // BAT_READ en sortie
-    TRISAbits.TRISA1 = 1; // BAT_LVL (AN1) en entrée
+    // Config de la LED
+    TRISEbits.TRISE2 = 0; 
+    LED_DS1 = 0;          
     
     // Config du capteur Ultrason Horizontal
-    TRISCbits.TRISC0 = 0; // TRIG_H en SORTIE (On envoie le signal)
-    TRISCbits.TRISC2 = 1; // ECHO_H en ENTRÉE (On écoute le capteur)
-    TRIG_H = 0;           // On s'assure que le Trigger est à 0 par défaut
+    TRISCbits.TRISC0 = 0; // TRIG_H en SORTIE
+    TRIG_H = 0;           
 
-    // --- TIMERS (Timer0 pour Blinky) ---
-    T0CON = 0b10100001; 
-    INTCONbits.TMR0IF = 0; 
+    // --- DAC AUDIO (PORTB - Pattes 8, 9, 10, 11) ---
+    TRISBbits.TRISB0 = 0; // SDI  (Patte 8) en SORTIE
+    TRISBbits.TRISB1 = 0; // SCK  (Patte 9) en SORTIE
+    TRISBbits.TRISB2 = 0; // /CS  (Patte 10) en SORTIE
+    TRISBbits.TRISB3 = 0; // /LDAC (Patte 11) en SORTIE
     
-    // --- DAC AUDIO (SPI Logiciel) ---
-    TRISDbits.TRISD5 = 0; // CS en sortie
-    TRISBbits.TRISB1 = 0; // SCK en sortie
-    TRISBbits.TRISB0 = 0; // SDI en sortie (on force l'entrée matérielle à devenir une sortie !)
-    DAC_CS = 1;  // CS désactivé (le DAC est inactif à l'état haut)
-    DAC_SCK = 0; // Horloge au repos
-    DAC_SDI = 0; // Ligne de données à 0
-    
-    // Timer 0 (Pour les délais ou futurs clignotements)
-    T0CON = 0b10000011; // Prescaler 1:16
-    INTCONbits.TMR0IF = 0; 
+    // États initiaux au repos :
+    DAC_SDI = 0;  
+    DAC_SCK = 0; 
+    DAC_CS = 1;   // /CS à 1 -> INACTIF (Car actif bas)
+    DAC_LDAC = 1; // /LDAC à 1 -> INACTIF (Car actif bas)
 
-    // Timer 1 (Le chronomètre pour le capteur Ultrason)
-    // 16-bit, Horloge interne, Prescaler 1:4, Timer ON
+    // --- TIMERS ---
+    // Timer 1 (Chronomètre pour les ultrasons)
     T1CON = 0b10100001; 
-
-    // Module de Capture CCP1 (Relié à RC2 / ECHO_H)
-    // Mode Capture : se déclenche sur chaque FRONT MONTANT au repos
-    CCP1CON = 0b00000101; 
-
-    // Configuration des Interruptions
-    PIR1bits.CCP1IF = 0;  // Remise à zéro du drapeau de capture
-    PIE1bits.CCP1IE = 1;  // Activation de l'interruption pour CCP1
     
-    // Activation des interruptions générales du PIC
-    INTCONbits.PEIE = 1;  // Autorise les interruptions périphériques
-    INTCONbits.GIE = 1;   // Autorise les interruptions globales
+    // Timer 2 (Génération Audio avec Prescaler 1:16)
+    T2CON = 0b00000110; 
+    PR2 = 150;          
+    
+    // --- CONFIGURATION CRITIQUE DES INTERRUPTIONS ---
+    PIR1bits.TMR2IF = 0; // Efface le drapeau du Timer2
+    PIE1bits.TMR2IE = 1; // Active l'interruption locale du Timer2
+    
+    INTCONbits.PEIE = 1; // AUTORISE LES INTERRUPTIONS PÉRIPHÉRIQUES
+    INTCONbits.GIE = 1;  // AUTORISE LES INTERRUPTIONS GLOBALES
 }
 
 // ==============================================================================
-// FONCTION D'ECRITURE DANS LE DAC
+// FONCTION D'ÉCRITURE SUR LE DAC (Gestion Actif Bas validée)
 // ==============================================================================
 void DAC_Write(uint8_t valeur) 
 {
-    // Le MCP4901 attend 16 bits : 
-    // 4 bits de configuration (0x3 = 0011 -> Unbuffered, Gain 1x, Active)
-    // 8 bits de données (ta valeur audio de 0 à 255)
-    // 4 bits de remplissage à la fin (zéros)
+    // Préparation de la trame 16 bits (Config 0x3000 + Donnée décalée)
     uint16_t trame = 0x3000 | ((uint16_t)valeur << 4); 
     
-    DAC_CS = 0; // État bas : On réveille le DAC et on commence la transmission
+    // 1. /CS passe à 0 -> ACTIF (On démarre la communication SPI)
+    DAC_CS = 0; 
     
-    // On envoie les 16 bits, du plus fort (15) au plus faible (0)
+    // 2. Envoi des 16 bits du plus fort au plus faible
     for (int8_t i = 15; i >= 0; i--) 
     {
-        // On place le bit de donnée sur la broche SDI
-        if ((trame >> i) & 0x0001)
+        if ((trame >> i) & 0x0001) 
         {
             DAC_SDI = 1;
         } 
-        else
+        else 
         {
             DAC_SDI = 0;
         }
         
-        // On donne un coup d'horloge (le DAC lit la donnée quand SCK passe à 1)
+        // Coup d'horloge (Le MCP4901 lit le bit sur le front montant de SCK)
         DAC_SCK = 1;
         DAC_SCK = 0;
     }
     
-    DAC_CS = 1; // État haut : Fin de transmission, le DAC met à jour sa tension de sortie
+    // 3. /CS remonte à 1 -> INACTIF (Fin de la trame SPI)
+    DAC_CS = 1; 
+    
+    // 4. IMPULSION SUR /LDAC (Actif Bas)
+    /* La ligne est descendue à 0V pour transférer les données du registre tampon 
+    *  vers le coeur analogique du DAC, puis on la remonte immédiatement au repos (1). */
+    DAC_LDAC = 0; 
+    DAC_LDAC = 1; 
 }

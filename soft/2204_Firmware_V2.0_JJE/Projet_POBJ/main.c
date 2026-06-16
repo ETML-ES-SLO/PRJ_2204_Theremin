@@ -72,48 +72,84 @@ volatile uint16_t temps_depart = 0;
 volatile uint16_t temps_fin = 0;
 volatile uint8_t  mesure_prete = 0;
 
+// Variables globales pour l'audio
+volatile uint8_t  amplitude_audio = 0;
+volatile uint16_t distance_actuelle = 0;
+volatile uint8_t  son_active = 0;
+
 // ==============================================================================
-// FONCTION D'INTERRUPTION
+// ROUTINE D'INTERRUPTION (Génération du Signal Carré en tâche de fond)
 // ==============================================================================
 void __interrupt() ISR(void) 
 {
-    // Si l'interruption vient du module de Capture CCP1 (Capteur Ultrason)
-    if (PIR1bits.CCP1IF) 
+    if (PIR1bits.TMR2IF) 
     {
-        PIR1bits.CCP1IF = 0; // Remise à zéro du vrai drapeau
-
-        // Si on surveillait le FRONT MONTANT (L'écho vient de s'activer)
-        if (CCP1CONbits.CCP1M0 == 1) 
+        PIR1bits.TMR2IF = 0; // Acquittement de l'interruption
+        
+        if (son_active) 
         {
-            temps_depart = ((uint16_t)CCPR1H << 8) | CCPR1L; 
+            // État statique pour alterner entre le haut et le bas de l'onde
+            static uint8_t etat_onde = 0;
             
-            PIE1bits.CCP1IE = 0;  // 1. On désactive l'interruption
-            CCP1CON = 0b00000100; // 2. On change de direction (Front Descendant)
-            PIR1bits.CCP1IF = 0;  // 3. On efface le "faux" drapeau généré
-            PIE1bits.CCP1IE = 1;  // 4. On réactive l'interruption
-        } 
-        // Sinon, c'est le FRONT DESCENDANT (L'écho vient de se couper)
+            if (etat_onde == 0) 
+            {
+                DAC_Write(255); // Amplitude maximale
+                etat_onde = 1;
+            } 
+            else 
+            {
+                DAC_Write(0);   // Amplitude minimale
+                etat_onde = 0;
+            }
+        }
         else 
         {
-            temps_fin = ((uint16_t)CCPR1H << 8) | CCPR1L;    
-            mesure_prete = 1;
-            
-            PIE1bits.CCP1IE = 0;  
-            CCP1CON = 0b00000101; 
-            PIR1bits.CCP1IF = 0;  
-            PIE1bits.CCP1IE = 1;  
+            DAC_Write(0); // Mode silence si la main est hors zone
         }
     }
 }
 
 // ==============================================================================
-// FONCTION DE DÉCLENCHEMENT DU CAPTEUR
+// FONCTION DE MESURE DU CAPTEUR (POLLING)
 // ==============================================================================
-void envoyer_trigger(void) 
+uint16_t Mesurer_Distance_Horizontal(void)
 {
+    uint16_t timeout;
+
+    // 1. Envoi de l'impulsion Trigger (10 µs)
     TRIG_H = 1;
-    __delay_us(10); // Impulsion de 10 microsecondes requise par le HC-SR04
+    __delay_us(10);
     TRIG_H = 0;
+
+    // 2. Attente que l'écho passe à l'état HAUT (avec sécurité)
+    timeout = 0;
+    while(ECHO_H == 0)
+    {
+        timeout++;
+        if(timeout > 8000)
+        {
+            return 0; // Erreur : Le capteur ne répond pas
+        }
+    }
+
+    // 3. L'écho vient de monter, le chronomètre est remis à 0
+    TMR1 = 0;
+    PIR1bits.TMR1IF = 0; // Effacement du drapeau de débordement du Timer1
+
+    // 4. Attente que l'écho retombe à l'état BAS (fin du retour sonore)
+    while(ECHO_H == 1)
+    {
+        // Si le chronomètre dépasse 1 (soit 131 ms), l'obstacle est trop loin
+        if(PIR1bits.TMR1IF == 1) 
+        {
+            return 0; 
+        }
+    }
+
+    // 5. Calcul de la distance
+    // Le Timer1 avance de 1 tick toutes les 2µs. 
+    // Formule : Distance = (ticks * 2) / 58 => Distance = ticks / 29
+    return (TMR1 / 29);
 }
 
 // ==============================================================================
@@ -123,57 +159,39 @@ void main(void)
 {
     Init_Hardware();
 
-    uint16_t duree_ticks = 0;
-    float distance_cm = 0;
-    uint8_t amplitude = 0;
-
     while(1) 
     {
-        mesure_prete = 0;  // On remet notre signal à zéro
-        envoyer_trigger(); // On lance un ping
-        
-        // Le HC-SR04 a besoin de 60ms de repos entre deux tirs pour que
-        // l'écho ne rebondisse pas partout dans la pièce
-        __delay_ms(60); 
+        // 1. Mesure de la distance de la main
+        distance_actuelle = Mesurer_Distance_Horizontal();
 
-        // Une fois les 60ms passées, l'interruption matérielle a largement eu le 
-        // temps de faire son travail en tâche de fond. On peut calculer :
-        if (mesure_prete == 1) 
+        // 2. Traitement et conversion de la distance en fréquence
+        if (distance_actuelle >= 2 && distance_actuelle <= 30) 
         {
-            // Calcul de la différence de temps (gestion du redémarrage du timer)
-            if (temps_fin >= temps_depart) 
+            son_active = 1;
+            LED_DS1 = 1; // La LED rouge s'allume
+            
+            // --- NOUVEAU MAPPING SÉCURISÉ SANS DÉBORDEMENT ---
+            // On utilise un multiplicateur de 4 et un offset de 110 :
+            // À 2 cm  -> 2 * 4 + 110 = 118 (Fréquence aiguë, safe pour le CPU)
+            // À 30 cm -> 30 * 4 + 110 = 230 (Fréquence grave, max 230, reste sous 255 !)
+            uint16_t calcul_pr2 = (distance_actuelle * 4) + 110;
+            
+            // Sécurité absolue (clamping) : on bride logiciellement les valeurs
+            if (calcul_pr2 < 110) 
             {
-                duree_ticks = temps_fin - temps_depart;
-            } 
-            else 
-            {
-                duree_ticks = (65535 - temps_depart) + temps_fin; 
+                calcul_pr2 = 110;
             }
-
-            // Explication de la formule mathématique :
-            // Le Timer1 avance toutes les 2µs (grâce au Prescaler 1:4).
-            // Distance standard = Temps(µs) / 58
-            // Ici : Distance = (ticks * 2) / 58 => Distance = ticks / 29
-            distance_cm = (float)duree_ticks / 29.0f;
-
-            // --- LE TEST ---
-            // Si la main est entre 2 cm (minimum du capteur) et 15 cm
-            if (distance_cm >= 2 && distance_cm <= 15)
+            if (calcul_pr2 > 240) 
             {
-                LED_DS1 = 1; // Allumé : L'obstacle est dans la zone !
+                calcul_pr2 = 240;
             }
-            else 
-            {
-                LED_DS1 = 0; // Éteint : L'obstacle est trop loin
-            }
-        }
-        else
+            
+            PR2 = (uint8_t)calcul_pr2; // Transfert final sans aucun risque de wrap-around
+        } 
+        else 
         {
-            // MODE ERREUR : L'interruption n'a pas détecté la fin de l'écho !
-            // On fait clignoter la LED très brièvement pour signaler un problème
-            LED_DS1 = 1;
-            __delay_ms(10);
+            son_active = 0; 
             LED_DS1 = 0;
-        }
+        }    
     }
 }

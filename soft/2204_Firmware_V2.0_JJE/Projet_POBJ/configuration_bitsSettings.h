@@ -63,6 +63,4 @@
 #pragma config XINST = OFF        // Jeu d'instructions étendu désactivé
 
 
-
-
 #endif	/* CONFIGURATION_BITSSETTINGS_H */

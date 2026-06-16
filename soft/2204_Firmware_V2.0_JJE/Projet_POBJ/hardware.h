@@ -38,20 +38,21 @@
 // Fréquence du PIC (utile pour __delay_ms)
 #define _XTAL_FREQ 8000000
 
-// Définition des broches
+// --- Définition des broches ---
 #define LED_DS1      LATEbits.LATE2
 #define LED_BAT_RED  LATEbits.LATE1 
 #define LED_BAT_GRN  LATEbits.LATE0 
 #define BAT_READ     LATAbits.LATA0
 
-// CAPTEUR ULTRASON HORIZONTAL
+// --- CAPTEUR ULTRASON HORIZONTAL ---
 #define TRIG_H LATCbits.LATC0  // Sortie (On envoie l'impulsion)
-#define ECHO_H PORTCbits.RC2   // Entrée (On lit le retour)
+#define ECHO_H PORTCbits.RC4   // Entrée (On lit le retour)
 
-// DAC AUDIO (MCP4901)
-#define DAC_CS   LATDbits.LATD5 // Chip Select (Active le DAC)
-#define DAC_SCK  LATBbits.LATB1 // Horloge SPI
-#define DAC_SDI  LATBbits.LATB0 // Données SPI (Sortie logicielle)
+// --- DAC AUDIO (MCP4901) ---
+#define DAC_SDI  LATBbits.LATB0 // Patte 8  (Données)
+#define DAC_SCK  LATBbits.LATB1 // Patte 9  (Horloge)
+#define DAC_CS   LATBbits.LATB2 // Patte 10 (Chip Select)
+#define DAC_LDAC LATBbits.LATB3 // Patte 11 (Latch DAC)
 
 // Prototypes
 void Init_Hardware(void);

@@ -5921,7 +5921,7 @@ char *tempnam(const char *, const char *);
 # 62 "main.c" 2
 
 # 1 "./hardware.h" 1
-# 57 "./hardware.h"
+# 58 "./hardware.h"
 void Init_Hardware(void);
 void DAC_Write(uint8_t valeur);
 void ADC_Init(void);
@@ -5942,35 +5942,38 @@ volatile uint16_t temps_fin = 0;
 volatile uint8_t mesure_prete = 0;
 
 
+volatile uint8_t amplitude_audio = 0;
+volatile uint16_t distance_actuelle = 0;
+volatile uint8_t son_active = 0;
+
+
 
 
 void __attribute__((picinterrupt(("")))) ISR(void)
 {
-
-    if (PIR1bits.CCP1IF)
+    if (PIR1bits.TMR2IF)
     {
-        PIR1bits.CCP1IF = 0;
+        PIR1bits.TMR2IF = 0;
 
-
-        if (CCP1CONbits.CCP1M0 == 1)
+        if (son_active)
         {
-            temps_depart = ((uint16_t)CCPR1H << 8) | CCPR1L;
 
-            PIE1bits.CCP1IE = 0;
-            CCP1CON = 0b00000100;
-            PIR1bits.CCP1IF = 0;
-            PIE1bits.CCP1IE = 1;
+            static uint8_t etat_onde = 0;
+
+            if (etat_onde == 0)
+            {
+                DAC_Write(255);
+                etat_onde = 1;
+            }
+            else
+            {
+                DAC_Write(0);
+                etat_onde = 0;
+            }
         }
-
         else
         {
-            temps_fin = ((uint16_t)CCPR1H << 8) | CCPR1L;
-            mesure_prete = 1;
-
-            PIE1bits.CCP1IE = 0;
-            CCP1CON = 0b00000101;
-            PIR1bits.CCP1IF = 0;
-            PIE1bits.CCP1IE = 1;
+            DAC_Write(0);
         }
     }
 }
@@ -5978,11 +5981,44 @@ void __attribute__((picinterrupt(("")))) ISR(void)
 
 
 
-void envoyer_trigger(void)
+uint16_t Mesurer_Distance_Horizontal(void)
 {
+    uint16_t timeout;
+
+
     LATCbits.LATC0 = 1;
     _delay((unsigned long)((10)*(8000000/4000000.0)));
     LATCbits.LATC0 = 0;
+
+
+    timeout = 0;
+    while(PORTCbits.RC4 == 0)
+    {
+        timeout++;
+        if(timeout > 8000)
+        {
+            return 0;
+        }
+    }
+
+
+    TMR1 = 0;
+    PIR1bits.TMR1IF = 0;
+
+
+    while(PORTCbits.RC4 == 1)
+    {
+
+        if(PIR1bits.TMR1IF == 1)
+        {
+            return 0;
+        }
+    }
+
+
+
+
+    return (TMR1 / 29);
 }
 
 
@@ -5992,57 +6028,31 @@ void main(void)
 {
     Init_Hardware();
 
-    uint16_t duree_ticks = 0;
-    float distance_cm = 0;
-    uint8_t amplitude = 0;
-
     while(1)
     {
-        mesure_prete = 0;
-        envoyer_trigger();
+
+        distance_actuelle = Mesurer_Distance_Horizontal();
 
 
 
-        _delay((unsigned long)((60)*(8000000/4000.0)));
-
-
-
-        if (mesure_prete == 1)
+        if (distance_actuelle >= 2 && distance_actuelle <= 30)
         {
-
-            if (temps_fin >= temps_depart)
-            {
-                duree_ticks = temps_fin - temps_depart;
-            }
-            else
-            {
-                duree_ticks = (65535 - temps_depart) + temps_fin;
-            }
+            son_active = 1;
+            LATEbits.LATE2 = 1;
 
 
 
 
 
-            distance_cm = (float)duree_ticks / 29.0f;
-
-
-
-            if (distance_cm >= 2 && distance_cm <= 15)
-            {
-                LATEbits.LATE2 = 1;
-            }
-            else
-            {
-                LATEbits.LATE2 = 0;
-            }
+            PR2 = (uint8_t)((distance_actuelle * 5) + 120);
         }
         else
         {
-
-
-            LATEbits.LATE2 = 1;
-            _delay((unsigned long)((10)*(8000000/4000.0)));
+            son_active = 0;
             LATEbits.LATE2 = 0;
         }
+
+
+        _delay((unsigned long)((60)*(8000000/4000.0)));
     }
 }
