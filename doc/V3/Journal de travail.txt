@@ -1,0 +1,30 @@
+Journal de travail projet PROG 2204 Theremine :
+
+11.02.2026 : Discussions avec M.Bovey sur le déroulement du projet. Etablissement d'une liste des tâches.
+Création d'une machine d'état globale.
+
+25.02.2026 : Machine d'état globale
+
+04.03.2026 : Validation de la machine d'états
+
+11.03.2026 : Listing des registres du PIC18
+
+18.03.2026 : Revue avec M.Merlini + planif des tâches à suivre
+
+25.03.2026 : Absent
+
+01.04.2026 : 
+
+22.04.2026 : Recherche sur la configuration des registres des oscillateurs, timers et GPIO
+
+29.04.2026 : Simplification du code pour n'avoir que deux fichiers : 
+"hardware.c" qui sert à configurer les registres
+"main.c" qui sert à écrire les fonctions du code
+
+06.05.2026 : Écriture des fonctions pour le clignotement de la LED. Recherches sur le problème de connexion au debugger. Il se trouve que j'avais le mauvais ICD. Une fois celui-ci monté, la connexion a pu se faire.
+
+13.05.2026 : Code du clignotement non fonctionnel en début de cours. Résolution du problème. La port addressé n'était pas le bon. Après la résolution du problème, la LED a bien pu être clignotée.
+
+20.05.2026 : Réussite du test avec le capteur ultrasons. Le problème était que le capteur était alimenté en 3.3V alors qu'il nécéssitait du 5V. Il a été décidé de commander des capteurs ultrasons compatibles avec une alim en 3.3V. Dans le futur, une alim 5V sur la carte ne sera plus utile étant donné que tout le reste est alimenté en 3.3V.
+
+27.05.2026 : Essai d'un code pour allumer une LED lorsque la distance détectée passait sous un certain seuil (non fonctionnel). Tentatives de communication avec l'ADC (non fonctionnel)

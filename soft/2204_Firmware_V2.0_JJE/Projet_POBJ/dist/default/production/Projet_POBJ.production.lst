@@ -1,0 +1,1383 @@
+
+
+Microchip MPLAB XC8 Assembler V2.46 build 20240104201356 
+                                                                                               Wed Jun 03 16:50:16 2026
+
+Microchip MPLAB XC8 C Compiler v2.46 (Free license) build 20240104201356 Og1 
+     1                           	processor	18F4550
+     2                           	fnconf	rparam,??,?,0
+     3                           	pagewidth 120
+     4                           	opt	flic
+     5                           	psect	cinit,global,reloc=2,class=CODE,delta=1
+     6                           	psect	bssCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     7                           	psect	cstackCOMRAM,global,class=COMRAM,space=1,delta=1,lowdata,noexec
+     8                           	psect	text0,global,reloc=2,class=CODE,delta=1
+     9                           	psect	text1,global,reloc=2,class=CODE,delta=1
+    10                           	psect	text2,global,reloc=2,class=CODE,delta=1,group=1
+    11                           	psect	text3,global,reloc=2,class=CODE,delta=1
+    12                           	psect	intcode,global,reloc=2,class=CODE,delta=1
+    13                           	psect	intcode_body,global,reloc=2,class=CODE,delta=1
+    14                           	psect	text5,global,reloc=2,class=CODE,delta=1
+    15                           	psect	smallconst,global,reloc=2,class=SMALLCONST,delta=1,noexec
+    16                           	psect	intsave_regs,global,class=BIGRAM,space=1,delta=1,noexec
+    17                           	psect	rparam,global,class=COMRAM,space=1,delta=1,noexec
+    18                           	psect	temp,global,ovrld,common,class=COMRAM,space=1,delta=1,lowdata
+    19                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=1,noexec
+    20   000000                     
+    21                           ; Generated 23/03/2023 GMT
+    22                           ; 
+    23                           ; Copyright © 2023, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    24                           ; All rights reserved.
+    25                           ; 
+    26                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    27                           ; 
+    28                           ; Redistribution and use in source and binary forms, with or without modification, are
+    29                           ; permitted provided that the following conditions are met:
+    30                           ; 
+    31                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    32                           ;        conditions and the following disclaimer.
+    33                           ; 
+    34                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    35                           ;        of conditions and the following disclaimer in the documentation and/or other
+    36                           ;        materials provided with the distribution. Publication is not required when
+    37                           ;        this file is used in an embedded application.
+    38                           ; 
+    39                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    40                           ;        software without specific prior written permission.
+    41                           ; 
+    42                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    43                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    44                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    45                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    46                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    47                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    48                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    49                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    50                           ; 
+    51                           ; 
+    52                           ; Code-generator required, PIC18F4550 Definitions
+    53                           ; 
+    54                           ; SFR Addresses
+    55   000000                     _UCONbits	set	3949
+    56   000000                     _PORTCbits	set	3970
+    57   000000                     _LATCbits	set	3979
+    58   000000                     _PIR1bits	set	3998
+    59   000000                     _TMR1	set	4046
+    60   000000                     _CMCON	set	4020
+    61   000000                     _ADCON1	set	4033
+    62   000000                     _PR2	set	4043
+    63   000000                     _LATEbits	set	3981
+    64   000000                     _LATBbits	set	3978
+    65   000000                     _OSCCONbits	set	4051
+    66   000000                     _TRISBbits	set	3987
+    67   000000                     _TRISCbits	set	3988
+    68   000000                     _TRISEbits	set	3990
+    69   000000                     _T1CON	set	4045
+    70   000000                     _INTCONbits	set	4082
+    71   000000                     _UCFGbits	set	3951
+    72   000000                     _T2CON	set	4042
+    73   000000                     _PIE1bits	set	3997
+    74                           
+    75                           ; #config settings
+    76                           
+    77                           	psect	cinit
+    78   000AE6                     __pcinit:
+    79                           	callstack 0
+    80   000AE6                     start_initialization:
+    81                           	callstack 0
+    82   000AE6                     __initialization:
+    83                           	callstack 0
+    84                           
+    85                           ; Clear objects allocated to COMRAM (10 bytes)
+    86   000AE6  EE00  F017         	lfsr	0,__pbssCOMRAM
+    87   000AEA  0E0A               	movlw	10
+    88   000AEC                     clear_0:
+    89   000AEC  6AEE               	clrf	postinc0,c
+    90   000AEE  06E8               	decf	wreg,f,c
+    91   000AF0  E1FD               	bnz	clear_0
+    92   000AF2                     end_of_initialization:
+    93                           	callstack 0
+    94   000AF2                     __end_of__initialization:
+    95                           	callstack 0
+    96   000AF2  9021               	bcf	int$flags,0,c	;clear compiler interrupt flag (level 1)
+    97   000AF4  9221               	bcf	int$flags,1,c	;clear compiler interrupt flag (level 2)
+    98   000AF6  0100               	movlb	0
+    99   000AF8  EF01  F004         	goto	_main	;jump to C main() function
+   100                           
+   101                           	psect	bssCOMRAM
+   102   000017                     __pbssCOMRAM:
+   103                           	callstack 0
+   104   000017                     _distance_actuelle:
+   105                           	callstack 0
+   106   000017                     	ds	2
+   107   000019                     _temps_fin:
+   108                           	callstack 0
+   109   000019                     	ds	2
+   110   00001B                     _temps_depart:
+   111                           	callstack 0
+   112   00001B                     	ds	2
+   113   00001D                     ISR@etat_onde:
+   114                           	callstack 0
+   115   00001D                     	ds	1
+   116   00001E                     _son_active:
+   117                           	callstack 0
+   118   00001E                     	ds	1
+   119   00001F                     _amplitude_audio:
+   120                           	callstack 0
+   121   00001F                     	ds	1
+   122   000020                     _mesure_prete:
+   123                           	callstack 0
+   124   000020                     	ds	1
+   125                           
+   126                           	psect	cstackCOMRAM
+   127   000001                     __pcstackCOMRAM:
+   128                           	callstack 0
+   129   000001                     ??_DAC_Write:
+   130   000001                     
+   131                           ; 1 bytes @ 0x0
+   132   000001                     	ds	3
+   133   000004                     DAC_Write@trame:
+   134                           	callstack 0
+   135                           
+   136                           ; 2 bytes @ 0x3
+   137   000004                     	ds	2
+   138   000006                     DAC_Write@valeur:
+   139                           	callstack 0
+   140                           
+   141                           ; 1 bytes @ 0x5
+   142   000006                     	ds	1
+   143   000007                     DAC_Write@i:
+   144                           	callstack 0
+   145                           
+   146                           ; 1 bytes @ 0x6
+   147   000007                     	ds	1
+   148   000008                     ?___lwdiv:
+   149                           	callstack 0
+   150   000008                     ___lwdiv@dividend:
+   151                           	callstack 0
+   152                           
+   153                           ; 2 bytes @ 0x7
+   154   000008                     	ds	2
+   155   00000A                     ___lwdiv@divisor:
+   156                           	callstack 0
+   157                           
+   158                           ; 2 bytes @ 0x9
+   159   00000A                     	ds	2
+   160   00000C                     ___lwdiv@quotient:
+   161                           	callstack 0
+   162                           
+   163                           ; 2 bytes @ 0xB
+   164   00000C                     	ds	2
+   165   00000E                     ___lwdiv@counter:
+   166                           	callstack 0
+   167                           
+   168                           ; 1 bytes @ 0xD
+   169   00000E                     	ds	1
+   170   00000F                     ?_Mesurer_Distance_Horizontal:
+   171                           	callstack 0
+   172                           
+   173                           ; 2 bytes @ 0xE
+   174   00000F                     	ds	2
+   175   000011                     Mesurer_Distance_Horizontal@timeout:
+   176                           	callstack 0
+   177                           
+   178                           ; 2 bytes @ 0x10
+   179   000011                     	ds	2
+   180   000013                     ??_main:
+   181                           
+   182                           ; 1 bytes @ 0x12
+   183   000013                     	ds	2
+   184   000015                     main@calcul_pr2:
+   185                           	callstack 0
+   186                           
+   187                           ; 2 bytes @ 0x14
+   188   000015                     	ds	2
+   189                           
+   190 ;;
+   191 ;;Main: autosize = 0, tempsize = 2, incstack = 0, save=0
+   192 ;;
+   193 ;; *************** function _main *****************
+   194 ;; Defined at:
+   195 ;;		line 158 in file "main.c"
+   196 ;; Parameters:    Size  Location     Type
+   197 ;;		None
+   198 ;; Auto vars:     Size  Location     Type
+   199 ;;  calcul_pr2      2   20[COMRAM] unsigned short 
+   200 ;; Return value:  Size  Location     Type
+   201 ;;                  1    wreg      void 
+   202 ;; Registers used:
+   203 ;;		wreg, status,2, status,0, cstack
+   204 ;; Tracked objects:
+   205 ;;		On entry : 0/0
+   206 ;;		On exit  : 0/0
+   207 ;;		Unchanged: 0/0
+   208 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   209 ;;      Params:         0       0       0       0       0       0       0       0       0
+   210 ;;      Locals:         2       0       0       0       0       0       0       0       0
+   211 ;;      Temps:          2       0       0       0       0       0       0       0       0
+   212 ;;      Totals:         4       0       0       0       0       0       0       0       0
+   213 ;;Total ram usage:        4 bytes
+   214 ;; Hardware stack levels required when called: 4
+   215 ;; This function calls:
+   216 ;;		_Init_Hardware
+   217 ;;		_Mesurer_Distance_Horizontal
+   218 ;; This function is called by:
+   219 ;;		Startup code after reset
+   220 ;; This function uses a non-reentrant model
+   221 ;;
+   222                           
+   223                           	psect	text0
+   224   000802                     __ptext0:
+   225                           	callstack 0
+   226   000802                     _main:
+   227                           	callstack 27
+   228   000802                     
+   229                           ;main.c: 160:     Init_Hardware();
+   230   000802  EC4B  F005         	call	_Init_Hardware	;wreg free
+   231   000806                     l990:
+   232                           
+   233                           ;main.c: 163:     {;main.c: 165:         distance_actuelle = Mesurer_Distance_Horizontal
+      +                          ();
+   234   000806  EC5B  F004         	call	_Mesurer_Distance_Horizontal	;wreg free
+   235   00080A  C00F  F017         	movff	?_Mesurer_Distance_Horizontal,_distance_actuelle	;volatile
+   236   00080E  C010  F018         	movff	?_Mesurer_Distance_Horizontal+1,_distance_actuelle+1	;volatile
+   237   000812                     
+   238                           ;main.c: 168:         if (distance_actuelle >= 2 && distance_actuelle <= 30)
+   239   000812  5018               	movf	(_distance_actuelle+1)^0,w,c	;volatile
+   240   000814  E109               	bnz	u260
+   241   000816  0E02               	movlw	2
+   242   000818  5C17               	subwf	_distance_actuelle^0,w,c	;volatile
+   243   00081A  A0D8               	btfss	status,0,c
+   244   00081C  EF12  F004         	goto	u261
+   245   000820  EF14  F004         	goto	u260
+   246   000824                     u261:
+   247   000824  EF54  F004         	goto	l1012
+   248   000828                     u260:
+   249   000828  5018               	movf	(_distance_actuelle+1)^0,w,c	;volatile
+   250   00082A  E107               	bnz	u271
+   251   00082C  0E1F               	movlw	31
+   252   00082E  5C17               	subwf	_distance_actuelle^0,w,c	;volatile
+   253   000830  B0D8               	btfsc	status,0,c
+   254   000832  EF1D  F004         	goto	u271
+   255   000836  EF1F  F004         	goto	u270
+   256   00083A                     u271:
+   257   00083A  EF54  F004         	goto	l1012
+   258   00083E                     u270:
+   259   00083E                     
+   260                           ;main.c: 169:         {;main.c: 170:             son_active = 1;
+   261   00083E  0E01               	movlw	1
+   262   000840  6E1E               	movwf	_son_active^0,c	;volatile
+   263   000842                     
+   264                           ;main.c: 171:             LATEbits.LATE2 = 1;
+   265   000842  848D               	bsf	141,2,c	;volatile
+   266   000844                     
+   267                           ;main.c: 177:             uint16_t calcul_pr2 = (distance_actuelle * 4) + 110;
+   268   000844  C017  F013         	movff	_distance_actuelle,??_main	;volatile
+   269   000848  C018  F014         	movff	_distance_actuelle+1,??_main+1	;volatile
+   270   00084C  90D8               	bcf	status,0,c
+   271   00084E  3613               	rlcf	??_main^0,f,c
+   272   000850  3614               	rlcf	(??_main+1)^0,f,c
+   273   000852  90D8               	bcf	status,0,c
+   274   000854  3613               	rlcf	??_main^0,f,c
+   275   000856  3614               	rlcf	(??_main+1)^0,f,c
+   276   000858  0E6E               	movlw	110
+   277   00085A  2413               	addwf	??_main^0,w,c
+   278   00085C  6E15               	movwf	main@calcul_pr2^0,c
+   279   00085E  0E00               	movlw	0
+   280   000860  2014               	addwfc	(??_main+1)^0,w,c
+   281   000862  6E16               	movwf	(main@calcul_pr2+1)^0,c
+   282   000864                     
+   283                           ;main.c: 180:             if (calcul_pr2 < 110)
+   284   000864  5016               	movf	(main@calcul_pr2+1)^0,w,c
+   285   000866  E107               	bnz	u281
+   286   000868  0E6E               	movlw	110
+   287   00086A  5C15               	subwf	main@calcul_pr2^0,w,c
+   288   00086C  B0D8               	btfsc	status,0,c
+   289   00086E  EF3B  F004         	goto	u281
+   290   000872  EF3D  F004         	goto	u280
+   291   000876                     u281:
+   292   000876  EF41  F004         	goto	l1006
+   293   00087A                     u280:
+   294   00087A                     
+   295                           ;main.c: 181:             {;main.c: 182:                 calcul_pr2 = 110;
+   296   00087A  0E00               	movlw	0
+   297   00087C  6E16               	movwf	(main@calcul_pr2+1)^0,c
+   298   00087E  0E6E               	movlw	110
+   299   000880  6E15               	movwf	main@calcul_pr2^0,c
+   300   000882                     l1006:
+   301                           
+   302                           ;main.c: 184:             if (calcul_pr2 > 240)
+   303   000882  5016               	movf	(main@calcul_pr2+1)^0,w,c
+   304   000884  E109               	bnz	u290
+   305   000886  0EF1               	movlw	241
+   306   000888  5C15               	subwf	main@calcul_pr2^0,w,c
+   307   00088A  A0D8               	btfss	status,0,c
+   308   00088C  EF4A  F004         	goto	u291
+   309   000890  EF4C  F004         	goto	u290
+   310   000894                     u291:
+   311   000894  EF50  F004         	goto	l1010
+   312   000898                     u290:
+   313   000898                     
+   314                           ;main.c: 185:             {;main.c: 186:                 calcul_pr2 = 240;
+   315   000898  0E00               	movlw	0
+   316   00089A  6E16               	movwf	(main@calcul_pr2+1)^0,c
+   317   00089C  0EF0               	movlw	240
+   318   00089E  6E15               	movwf	main@calcul_pr2^0,c
+   319   0008A0                     l1010:
+   320                           
+   321                           ;main.c: 189:             PR2 = (uint8_t)calcul_pr2;
+   322   0008A0  C015  FFCB         	movff	main@calcul_pr2,4043	;volatile
+   323                           
+   324                           ;main.c: 190:         }
+   325   0008A4  EF03  F004         	goto	l990
+   326   0008A8                     l1012:
+   327                           
+   328                           ;main.c: 192:         {;main.c: 193:             son_active = 0;
+   329   0008A8  0E00               	movlw	0
+   330   0008AA  6E1E               	movwf	_son_active^0,c	;volatile
+   331   0008AC                     
+   332                           ;main.c: 194:             LATEbits.LATE2 = 0;
+   333   0008AC  948D               	bcf	141,2,c	;volatile
+   334   0008AE  EF03  F004         	goto	l990
+   335   0008B2  EF07  F000         	goto	start
+   336   0008B6                     __end_of_main:
+   337                           	callstack 0
+   338                           
+   339 ;; *************** function _Mesurer_Distance_Horizontal *****************
+   340 ;; Defined at:
+   341 ;;		line 115 in file "main.c"
+   342 ;; Parameters:    Size  Location     Type
+   343 ;;		None
+   344 ;; Auto vars:     Size  Location     Type
+   345 ;;  timeout         2   16[COMRAM] unsigned short 
+   346 ;; Return value:  Size  Location     Type
+   347 ;;                  2   14[COMRAM] unsigned short 
+   348 ;; Registers used:
+   349 ;;		wreg, status,2, status,0, cstack
+   350 ;; Tracked objects:
+   351 ;;		On entry : 0/0
+   352 ;;		On exit  : 0/0
+   353 ;;		Unchanged: 0/0
+   354 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   355 ;;      Params:         2       0       0       0       0       0       0       0       0
+   356 ;;      Locals:         2       0       0       0       0       0       0       0       0
+   357 ;;      Temps:          0       0       0       0       0       0       0       0       0
+   358 ;;      Totals:         4       0       0       0       0       0       0       0       0
+   359 ;;Total ram usage:        4 bytes
+   360 ;; Hardware stack levels used: 1
+   361 ;; Hardware stack levels required when called: 3
+   362 ;; This function calls:
+   363 ;;		___lwdiv
+   364 ;; This function is called by:
+   365 ;;		_main
+   366 ;; This function uses a non-reentrant model
+   367 ;;
+   368                           
+   369                           	psect	text1
+   370   0008B6                     __ptext1:
+   371                           	callstack 0
+   372   0008B6                     _Mesurer_Distance_Horizontal:
+   373                           	callstack 27
+   374   0008B6                     
+   375                           ;main.c: 117:     uint16_t timeout;;main.c: 120:     LATCbits.LATC0 = 1;
+   376   0008B6  808B               	bsf	139,0,c	;volatile
+   377   0008B8                     
+   378                           ;main.c: 121:     _delay((unsigned long)((10)*(8000000/4000000.0)));
+   379   0008B8  0E06               	movlw	6
+   380   0008BA                     u307:
+   381   0008BA  2EE8               	decfsz	wreg,f,c
+   382   0008BC  D7FE               	bra	u307
+   383   0008BE  D000               	nop2	
+   384   0008C0                     
+   385                           ;main.c: 122:     LATCbits.LATC0 = 0;
+   386   0008C0  908B               	bcf	139,0,c	;volatile
+   387   0008C2                     
+   388                           ;main.c: 125:     timeout = 0;
+   389   0008C2  0E00               	movlw	0
+   390   0008C4  6E12               	movwf	(Mesurer_Distance_Horizontal@timeout+1)^0,c
+   391   0008C6  0E00               	movlw	0
+   392   0008C8  6E11               	movwf	Mesurer_Distance_Horizontal@timeout^0,c
+   393                           
+   394                           ;main.c: 126:     while(PORTCbits.RC4 == 0)
+   395   0008CA  EF7A  F004         	goto	l45
+   396   0008CE                     l968:
+   397                           
+   398                           ;main.c: 127:     {;main.c: 128:         timeout++;
+   399   0008CE  4A11               	infsnz	Mesurer_Distance_Horizontal@timeout^0,f,c
+   400   0008D0  2A12               	incf	(Mesurer_Distance_Horizontal@timeout+1)^0,f,c
+   401   0008D2                     
+   402                           ;main.c: 129:         if(timeout > 8000)
+   403   0008D2  0E41               	movlw	65
+   404   0008D4  5C11               	subwf	Mesurer_Distance_Horizontal@timeout^0,w,c
+   405   0008D6  0E1F               	movlw	31
+   406   0008D8  5812               	subwfb	(Mesurer_Distance_Horizontal@timeout+1)^0,w,c
+   407   0008DA  A0D8               	btfss	status,0,c
+   408   0008DC  EF72  F004         	goto	u221
+   409   0008E0  EF74  F004         	goto	u220
+   410   0008E4                     u221:
+   411   0008E4  EF7A  F004         	goto	l45
+   412   0008E8                     u220:
+   413   0008E8                     l972:
+   414                           
+   415                           ;main.c: 130:         {;main.c: 131:             return 0;
+   416   0008E8  0E00               	movlw	0
+   417   0008EA  6E10               	movwf	(?_Mesurer_Distance_Horizontal+1)^0,c
+   418   0008EC  0E00               	movlw	0
+   419   0008EE  6E0F               	movwf	?_Mesurer_Distance_Horizontal^0,c
+   420   0008F0  EFA6  F004         	goto	l48
+   421   0008F4                     l45:
+   422                           
+   423                           ;main.c: 126:     while(PORTCbits.RC4 == 0)
+   424   0008F4  A882               	btfss	130,4,c	;volatile
+   425   0008F6  EF7F  F004         	goto	u231
+   426   0008FA  EF81  F004         	goto	u230
+   427   0008FE                     u231:
+   428   0008FE  EF67  F004         	goto	l968
+   429   000902                     u230:
+   430   000902                     
+   431                           ;main.c: 136:     TMR1 = 0;
+   432   000902  0E00               	movlw	0
+   433   000904  6ECF               	movwf	207,c	;volatile
+   434   000906  0E00               	movlw	0
+   435   000908  6ECE               	movwf	206,c	;volatile
+   436   00090A                     
+   437                           ;main.c: 137:     PIR1bits.TMR1IF = 0;
+   438   00090A  909E               	bcf	158,0,c	;volatile
+   439                           
+   440                           ;main.c: 140:     while(PORTCbits.RC4 == 1)
+   441   00090C  EF91  F004         	goto	l50
+   442   000910                     l51:
+   443                           
+   444                           ;main.c: 141:     {;main.c: 143:         if(PIR1bits.TMR1IF == 1)
+   445   000910  A09E               	btfss	158,0,c	;volatile
+   446   000912  EF8D  F004         	goto	u241
+   447   000916  EF8F  F004         	goto	u240
+   448   00091A                     u241:
+   449   00091A  EF91  F004         	goto	l50
+   450   00091E                     u240:
+   451   00091E  EF74  F004         	goto	l972
+   452   000922                     l50:
+   453                           
+   454                           ;main.c: 140:     while(PORTCbits.RC4 == 1)
+   455   000922  B882               	btfsc	130,4,c	;volatile
+   456   000924  EF96  F004         	goto	u251
+   457   000928  EF98  F004         	goto	u250
+   458   00092C                     u251:
+   459   00092C  EF88  F004         	goto	l51
+   460   000930                     u250:
+   461   000930                     
+   462                           ;main.c: 152:     return (TMR1 / 29);
+   463   000930  CFCE F008          	movff	4046,___lwdiv@dividend	;volatile
+   464   000934  CFCF F009          	movff	4047,___lwdiv@dividend+1	;volatile
+   465   000938  0E00               	movlw	0
+   466   00093A  6E0B               	movwf	(___lwdiv@divisor+1)^0,c
+   467   00093C  0E1D               	movlw	29
+   468   00093E  6E0A               	movwf	___lwdiv@divisor^0,c
+   469   000940  ECE5  F004         	call	___lwdiv	;wreg free
+   470   000944  C008  F00F         	movff	?___lwdiv,?_Mesurer_Distance_Horizontal
+   471   000948  C009  F010         	movff	?___lwdiv+1,?_Mesurer_Distance_Horizontal+1
+   472   00094C                     l48:
+   473   00094C  0012               	return		;funcret
+   474   00094E                     __end_of_Mesurer_Distance_Horizontal:
+   475                           	callstack 0
+   476                           
+   477 ;; *************** function ___lwdiv *****************
+   478 ;; Defined at:
+   479 ;;		line 7 in file "C:\Program Files\Microchip\xc8\v2.46\pic\sources\c99\common\lwdiv.c"
+   480 ;; Parameters:    Size  Location     Type
+   481 ;;  dividend        2    7[COMRAM] unsigned int 
+   482 ;;  divisor         2    9[COMRAM] unsigned int 
+   483 ;; Auto vars:     Size  Location     Type
+   484 ;;  quotient        2   11[COMRAM] unsigned int 
+   485 ;;  counter         1   13[COMRAM] unsigned char 
+   486 ;; Return value:  Size  Location     Type
+   487 ;;                  2    7[COMRAM] unsigned int 
+   488 ;; Registers used:
+   489 ;;		wreg, status,2, status,0
+   490 ;; Tracked objects:
+   491 ;;		On entry : 0/0
+   492 ;;		On exit  : 0/0
+   493 ;;		Unchanged: 0/0
+   494 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   495 ;;      Params:         4       0       0       0       0       0       0       0       0
+   496 ;;      Locals:         3       0       0       0       0       0       0       0       0
+   497 ;;      Temps:          0       0       0       0       0       0       0       0       0
+   498 ;;      Totals:         7       0       0       0       0       0       0       0       0
+   499 ;;Total ram usage:        7 bytes
+   500 ;; Hardware stack levels used: 1
+   501 ;; Hardware stack levels required when called: 2
+   502 ;; This function calls:
+   503 ;;		Nothing
+   504 ;; This function is called by:
+   505 ;;		_Mesurer_Distance_Horizontal
+   506 ;; This function uses a non-reentrant model
+   507 ;;
+   508                           
+   509                           	psect	text2
+   510   0009CA                     __ptext2:
+   511                           	callstack 0
+   512   0009CA                     ___lwdiv:
+   513                           	callstack 27
+   514   0009CA  0E00               	movlw	0
+   515   0009CC  6E0D               	movwf	(___lwdiv@quotient+1)^0,c
+   516   0009CE  0E00               	movlw	0
+   517   0009D0  6E0C               	movwf	___lwdiv@quotient^0,c
+   518   0009D2  500A               	movf	___lwdiv@divisor^0,w,c
+   519   0009D4  100B               	iorwf	(___lwdiv@divisor+1)^0,w,c
+   520   0009D6  B4D8               	btfsc	status,2,c
+   521   0009D8  EFF0  F004         	goto	u191
+   522   0009DC  EFF2  F004         	goto	u190
+   523   0009E0                     u191:
+   524   0009E0  EF1A  F005         	goto	l606
+   525   0009E4                     u190:
+   526   0009E4  0E01               	movlw	1
+   527   0009E6  6E0E               	movwf	___lwdiv@counter^0,c
+   528   0009E8  EFFA  F004         	goto	l946
+   529   0009EC                     l944:
+   530   0009EC  90D8               	bcf	status,0,c
+   531   0009EE  360A               	rlcf	___lwdiv@divisor^0,f,c
+   532   0009F0  360B               	rlcf	(___lwdiv@divisor+1)^0,f,c
+   533   0009F2  2A0E               	incf	___lwdiv@counter^0,f,c
+   534   0009F4                     l946:
+   535   0009F4  AE0B               	btfss	(___lwdiv@divisor+1)^0,7,c
+   536   0009F6  EFFF  F004         	goto	u201
+   537   0009FA  EF01  F005         	goto	u200
+   538   0009FE                     u201:
+   539   0009FE  EFF6  F004         	goto	l944
+   540   000A02                     u200:
+   541   000A02                     l948:
+   542   000A02  90D8               	bcf	status,0,c
+   543   000A04  360C               	rlcf	___lwdiv@quotient^0,f,c
+   544   000A06  360D               	rlcf	(___lwdiv@quotient+1)^0,f,c
+   545   000A08  500A               	movf	___lwdiv@divisor^0,w,c
+   546   000A0A  5C08               	subwf	___lwdiv@dividend^0,w,c
+   547   000A0C  500B               	movf	(___lwdiv@divisor+1)^0,w,c
+   548   000A0E  5809               	subwfb	(___lwdiv@dividend+1)^0,w,c
+   549   000A10  A0D8               	btfss	status,0,c
+   550   000A12  EF0D  F005         	goto	u211
+   551   000A16  EF0F  F005         	goto	u210
+   552   000A1A                     u211:
+   553   000A1A  EF14  F005         	goto	l956
+   554   000A1E                     u210:
+   555   000A1E  500A               	movf	___lwdiv@divisor^0,w,c
+   556   000A20  5E08               	subwf	___lwdiv@dividend^0,f,c
+   557   000A22  500B               	movf	(___lwdiv@divisor+1)^0,w,c
+   558   000A24  5A09               	subwfb	(___lwdiv@dividend+1)^0,f,c
+   559   000A26  800C               	bsf	___lwdiv@quotient^0,0,c
+   560   000A28                     l956:
+   561   000A28  90D8               	bcf	status,0,c
+   562   000A2A  320B               	rrcf	(___lwdiv@divisor+1)^0,f,c
+   563   000A2C  320A               	rrcf	___lwdiv@divisor^0,f,c
+   564   000A2E  2E0E               	decfsz	___lwdiv@counter^0,f,c
+   565   000A30  EF01  F005         	goto	l948
+   566   000A34                     l606:
+   567   000A34  C00C  F008         	movff	___lwdiv@quotient,?___lwdiv
+   568   000A38  C00D  F009         	movff	___lwdiv@quotient+1,?___lwdiv+1
+   569   000A3C  0012               	return		;funcret
+   570   000A3E                     __end_of___lwdiv:
+   571                           	callstack 0
+   572                           
+   573 ;; *************** function _Init_Hardware *****************
+   574 ;; Defined at:
+   575 ;;		line 6 in file "hardware.c"
+   576 ;; Parameters:    Size  Location     Type
+   577 ;;		None
+   578 ;; Auto vars:     Size  Location     Type
+   579 ;;		None
+   580 ;; Return value:  Size  Location     Type
+   581 ;;                  1    wreg      void 
+   582 ;; Registers used:
+   583 ;;		wreg, status,2
+   584 ;; Tracked objects:
+   585 ;;		On entry : 0/0
+   586 ;;		On exit  : 0/0
+   587 ;;		Unchanged: 0/0
+   588 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   589 ;;      Params:         0       0       0       0       0       0       0       0       0
+   590 ;;      Locals:         0       0       0       0       0       0       0       0       0
+   591 ;;      Temps:          0       0       0       0       0       0       0       0       0
+   592 ;;      Totals:         0       0       0       0       0       0       0       0       0
+   593 ;;Total ram usage:        0 bytes
+   594 ;; Hardware stack levels used: 1
+   595 ;; Hardware stack levels required when called: 2
+   596 ;; This function calls:
+   597 ;;		Nothing
+   598 ;; This function is called by:
+   599 ;;		_main
+   600 ;; This function uses a non-reentrant model
+   601 ;;
+   602                           
+   603                           	psect	text3
+   604   000A96                     __ptext3:
+   605                           	callstack 0
+   606   000A96                     _Init_Hardware:
+   607                           	callstack 28
+   608   000A96                     
+   609                           ;hardware.c: 9:     OSCCONbits.IRCF = 0b111;
+   610   000A96  0E70               	movlw	112
+   611   000A98  12D3               	iorwf	211,f,c	;volatile
+   612                           
+   613                           ;hardware.c: 10:     OSCCONbits.SCS = 0b00;
+   614   000A9A  0EFC               	movlw	-4
+   615   000A9C  16D3               	andwf	211,f,c	;volatile
+   616   000A9E                     l102:
+   617   000A9E  A4D3               	btfss	211,2,c	;volatile
+   618   000AA0  EF54  F005         	goto	u111
+   619   000AA4  EF56  F005         	goto	u110
+   620   000AA8                     u111:
+   621   000AA8  EF4F  F005         	goto	l102
+   622   000AAC                     u110:
+   623   000AAC                     
+   624                           ;hardware.c: 14:     UCONbits.USBEN = 0;
+   625   000AAC  966D               	bcf	109,3,c	;volatile
+   626                           
+   627                           ;hardware.c: 15:     UCFGbits.UTRDIS = 1;
+   628   000AAE  866F               	bsf	111,3,c	;volatile
+   629   000AB0                     
+   630                           ;hardware.c: 18:     ADCON1 = 0x0F;
+   631   000AB0  0E0F               	movlw	15
+   632   000AB2  6EC1               	movwf	193,c	;volatile
+   633                           
+   634                           ;hardware.c: 19:     CMCON = 0x07;
+   635   000AB4  0E07               	movlw	7
+   636   000AB6  6EB4               	movwf	180,c	;volatile
+   637   000AB8                     
+   638                           ;hardware.c: 22:     TRISEbits.TRISE2 = 0;
+   639   000AB8  9496               	bcf	150,2,c	;volatile
+   640   000ABA                     
+   641                           ;hardware.c: 23:     LATEbits.LATE2 = 0;
+   642   000ABA  948D               	bcf	141,2,c	;volatile
+   643   000ABC                     
+   644                           ;hardware.c: 26:     TRISCbits.TRISC0 = 0;
+   645   000ABC  9094               	bcf	148,0,c	;volatile
+   646   000ABE                     
+   647                           ;hardware.c: 27:     LATCbits.LATC0 = 0;
+   648   000ABE  908B               	bcf	139,0,c	;volatile
+   649   000AC0                     
+   650                           ;hardware.c: 30:     TRISBbits.TRISB0 = 0;
+   651   000AC0  9093               	bcf	147,0,c	;volatile
+   652   000AC2                     
+   653                           ;hardware.c: 31:     TRISBbits.TRISB1 = 0;
+   654   000AC2  9293               	bcf	147,1,c	;volatile
+   655   000AC4                     
+   656                           ;hardware.c: 32:     TRISBbits.TRISB2 = 0;
+   657   000AC4  9493               	bcf	147,2,c	;volatile
+   658   000AC6                     
+   659                           ;hardware.c: 33:     TRISBbits.TRISB3 = 0;
+   660   000AC6  9693               	bcf	147,3,c	;volatile
+   661   000AC8                     
+   662                           ;hardware.c: 36:     LATBbits.LATB0 = 0;
+   663   000AC8  908A               	bcf	138,0,c	;volatile
+   664   000ACA                     
+   665                           ;hardware.c: 37:     LATBbits.LATB1 = 0;
+   666   000ACA  928A               	bcf	138,1,c	;volatile
+   667   000ACC                     
+   668                           ;hardware.c: 38:     LATBbits.LATB2 = 1;
+   669   000ACC  848A               	bsf	138,2,c	;volatile
+   670   000ACE                     
+   671                           ;hardware.c: 39:     LATBbits.LATB3 = 1;
+   672   000ACE  868A               	bsf	138,3,c	;volatile
+   673                           
+   674                           ;hardware.c: 43:     T1CON = 0b10100001;
+   675   000AD0  0EA1               	movlw	161
+   676   000AD2  6ECD               	movwf	205,c	;volatile
+   677                           
+   678                           ;hardware.c: 46:     T2CON = 0b00000110;
+   679   000AD4  0E06               	movlw	6
+   680   000AD6  6ECA               	movwf	202,c	;volatile
+   681                           
+   682                           ;hardware.c: 47:     PR2 = 150;
+   683   000AD8  0E96               	movlw	150
+   684   000ADA  6ECB               	movwf	203,c	;volatile
+   685   000ADC                     
+   686                           ;hardware.c: 50:     PIR1bits.TMR2IF = 0;
+   687   000ADC  929E               	bcf	158,1,c	;volatile
+   688   000ADE                     
+   689                           ;hardware.c: 51:     PIE1bits.TMR2IE = 1;
+   690   000ADE  829D               	bsf	157,1,c	;volatile
+   691   000AE0                     
+   692                           ;hardware.c: 53:     INTCONbits.PEIE = 1;
+   693   000AE0  8CF2               	bsf	242,6,c	;volatile
+   694   000AE2                     
+   695                           ;hardware.c: 54:     INTCONbits.GIE = 1;
+   696   000AE2  8EF2               	bsf	242,7,c	;volatile
+   697   000AE4  0012               	return		;funcret
+   698   000AE6                     __end_of_Init_Hardware:
+   699                           	callstack 0
+   700                           
+   701 ;; *************** function _ISR *****************
+   702 ;; Defined at:
+   703 ;;		line 83 in file "main.c"
+   704 ;; Parameters:    Size  Location     Type
+   705 ;;		None
+   706 ;; Auto vars:     Size  Location     Type
+   707 ;;		None
+   708 ;; Return value:  Size  Location     Type
+   709 ;;                  1    wreg      void 
+   710 ;; Registers used:
+   711 ;;		wreg, status,2, status,0, cstack
+   712 ;; Tracked objects:
+   713 ;;		On entry : 0/0
+   714 ;;		On exit  : 0/0
+   715 ;;		Unchanged: 0/0
+   716 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   717 ;;      Params:         0       0       0       0       0       0       0       0       0
+   718 ;;      Locals:         0       0       0       0       0       0       0       0       0
+   719 ;;      Temps:          0       0       0       0       0       0       0       0       0
+   720 ;;      Totals:         0       0       0       0       0       0       0       0       0
+   721 ;;Total ram usage:        0 bytes
+   722 ;; Hardware stack levels used: 1
+   723 ;; Hardware stack levels required when called: 1
+   724 ;; This function calls:
+   725 ;;		_DAC_Write
+   726 ;; This function is called by:
+   727 ;;		Interrupt level 2
+   728 ;; This function uses a non-reentrant model
+   729 ;;
+   730                           
+   731                           	psect	intcode
+   732   000008                     __pintcode:
+   733                           	callstack 0
+   734   000008                     _ISR:
+   735                           	callstack 27
+   736                           
+   737                           ;incstack = 0
+   738   000008  8221               	bsf	int$flags,1,c	;set compiler interrupt flag (level 2)
+   739   00000A  ED1F  F005         	call	int_func,f	;refresh shadow registers
+   740                           
+   741                           	psect	intcode_body
+   742   000A3E                     __pintcode_body:
+   743                           	callstack 27
+   744   000A3E                     int_func:
+   745                           	callstack 27
+   746   000A3E  0006               	pop		; remove dummy address from shadow register refresh
+   747   000A40                     
+   748                           ;main.c: 85:     if (PIR1bits.TMR2IF)
+   749   000A40  A29E               	btfss	158,1,c	;volatile
+   750   000A42  EF25  F005         	goto	i2u12_41
+   751   000A46  EF27  F005         	goto	i2u12_40
+   752   000A4A                     i2u12_41:
+   753   000A4A  EF49  F005         	goto	i2l42
+   754   000A4E                     i2u12_40:
+   755   000A4E                     
+   756                           ;main.c: 86:     {;main.c: 87:         PIR1bits.TMR2IF = 0;
+   757   000A4E  929E               	bcf	158,1,c	;volatile
+   758   000A50                     
+   759                           ;main.c: 89:         if (son_active)
+   760   000A50  501E               	movf	_son_active^0,w,c	;volatile
+   761   000A52  B4D8               	btfsc	status,2,c
+   762   000A54  EF2E  F005         	goto	i2u13_41
+   763   000A58  EF30  F005         	goto	i2u13_40
+   764   000A5C                     i2u13_41:
+   765   000A5C  EF46  F005         	goto	i2l908
+   766   000A60                     i2u13_40:
+   767   000A60                     
+   768                           ;main.c: 90:         {;main.c: 92:             static uint8_t etat_onde = 0;;main.c: 94:
+      +                                       if (etat_onde == 0)
+   769   000A60  501D               	movf	ISR@etat_onde^0,w,c
+   770   000A62  A4D8               	btfss	status,2,c
+   771   000A64  EF36  F005         	goto	i2u14_41
+   772   000A68  EF38  F005         	goto	i2u14_40
+   773   000A6C                     i2u14_41:
+   774   000A6C  EF3F  F005         	goto	i2l904
+   775   000A70                     i2u14_40:
+   776   000A70                     
+   777                           ;main.c: 95:             {;main.c: 96:                 DAC_Write(255);
+   778   000A70  0EFF               	movlw	255
+   779   000A72  ECA7  F004         	call	_DAC_Write
+   780   000A76                     
+   781                           ;main.c: 97:                 etat_onde = 1;
+   782   000A76  0E01               	movlw	1
+   783   000A78  6E1D               	movwf	ISR@etat_onde^0,c
+   784                           
+   785                           ;main.c: 98:             }
+   786   000A7A  EF49  F005         	goto	i2l42
+   787   000A7E                     i2l904:
+   788                           
+   789                           ;main.c: 100:             {;main.c: 101:                 DAC_Write(0);
+   790   000A7E  0E00               	movlw	0
+   791   000A80  ECA7  F004         	call	_DAC_Write
+   792   000A84                     
+   793                           ;main.c: 102:                 etat_onde = 0;
+   794   000A84  0E00               	movlw	0
+   795   000A86  6E1D               	movwf	ISR@etat_onde^0,c
+   796   000A88  EF49  F005         	goto	i2l42
+   797   000A8C                     i2l908:
+   798                           
+   799                           ;main.c: 106:         {;main.c: 107:             DAC_Write(0);
+   800   000A8C  0E00               	movlw	0
+   801   000A8E  ECA7  F004         	call	_DAC_Write
+   802   000A92                     i2l42:
+   803   000A92  9221               	bcf	int$flags,1,c	;clear compiler interrupt flag (level 2)
+   804   000A94  0011               	retfie		f
+   805   000A96                     __end_of_ISR:
+   806                           	callstack 0
+   807                           
+   808 ;; *************** function _DAC_Write *****************
+   809 ;; Defined at:
+   810 ;;		line 60 in file "hardware.c"
+   811 ;; Parameters:    Size  Location     Type
+   812 ;;  valeur          1    wreg     unsigned char 
+   813 ;; Auto vars:     Size  Location     Type
+   814 ;;  valeur          1    5[COMRAM] unsigned char 
+   815 ;;  i               1    6[COMRAM] char 
+   816 ;;  trame           2    3[COMRAM] unsigned short 
+   817 ;; Return value:  Size  Location     Type
+   818 ;;                  1    wreg      void 
+   819 ;; Registers used:
+   820 ;;		wreg, status,2, status,0
+   821 ;; Tracked objects:
+   822 ;;		On entry : 0/0
+   823 ;;		On exit  : 0/0
+   824 ;;		Unchanged: 0/0
+   825 ;; Data sizes:     COMRAM   BANK0   BANK1   BANK2   BANK3   BANK4   BANK5   BANK6   BANK7
+   826 ;;      Params:         0       0       0       0       0       0       0       0       0
+   827 ;;      Locals:         4       0       0       0       0       0       0       0       0
+   828 ;;      Temps:          3       0       0       0       0       0       0       0       0
+   829 ;;      Totals:         7       0       0       0       0       0       0       0       0
+   830 ;;Total ram usage:        7 bytes
+   831 ;; Hardware stack levels used: 1
+   832 ;; This function calls:
+   833 ;;		Nothing
+   834 ;; This function is called by:
+   835 ;;		_ISR
+   836 ;; This function uses a non-reentrant model
+   837 ;;
+   838                           
+   839                           	psect	text5
+   840   00094E                     __ptext5:
+   841                           	callstack 0
+   842   00094E                     _DAC_Write:
+   843                           	callstack 27
+   844                           
+   845                           ;incstack = 0
+   846                           ;DAC_Write@valeur stored from wreg
+   847   00094E  6E06               	movwf	DAC_Write@valeur^0,c
+   848   000950                     
+   849                           ;hardware.c: 60: void DAC_Write(uint8_t valeur);hardware.c: 61: {;hardware.c: 63:     ui
+      +                          nt16_t trame = 0x3000 | ((uint16_t)valeur << 4);
+   850   000950  5006               	movf	DAC_Write@valeur^0,w,c
+   851   000952  6E01               	movwf	??_DAC_Write^0,c
+   852   000954  6A02               	clrf	(??_DAC_Write+1)^0,c
+   853   000956  3A01               	swapf	??_DAC_Write^0,f,c
+   854   000958  3A02               	swapf	(??_DAC_Write+1)^0,f,c
+   855   00095A  0EF0               	movlw	240
+   856   00095C  1602               	andwf	(??_DAC_Write+1)^0,f,c
+   857   00095E  5001               	movf	??_DAC_Write^0,w,c
+   858   000960  0B0F               	andlw	15
+   859   000962  1202               	iorwf	(??_DAC_Write+1)^0,f,c
+   860   000964  0EF0               	movlw	240
+   861   000966  1601               	andwf	??_DAC_Write^0,f,c
+   862   000968  0E00               	movlw	0
+   863   00096A  1001               	iorwf	??_DAC_Write^0,w,c
+   864   00096C  6E04               	movwf	DAC_Write@trame^0,c
+   865   00096E  0E30               	movlw	48
+   866   000970  1002               	iorwf	(??_DAC_Write+1)^0,w,c
+   867   000972  6E05               	movwf	(DAC_Write@trame+1)^0,c
+   868   000974                     
+   869                           ;hardware.c: 66:     LATBbits.LATB2 = 0;
+   870   000974  948A               	bcf	138,2,c	;volatile
+   871   000976                     
+   872                           ;hardware.c: 69:     for (int8_t i = 15; i >= 0; i--)
+   873   000976  0E0F               	movlw	15
+   874   000978  6E07               	movwf	DAC_Write@i^0,c
+   875   00097A                     i2l820:
+   876                           
+   877                           ;hardware.c: 70:     {;hardware.c: 71:         if ((trame >> i) & 0x0001)
+   878   00097A  C007  F001         	movff	DAC_Write@i,??_DAC_Write
+   879   00097E  C004  F002         	movff	DAC_Write@trame,??_DAC_Write+1
+   880   000982  C005  F003         	movff	DAC_Write@trame+1,??_DAC_Write+2
+   881   000986  2A01               	incf	??_DAC_Write^0,f,c
+   882   000988  EFC9  F004         	goto	i2u4_44
+   883   00098C                     i2u4_45:
+   884   00098C  90D8               	bcf	status,0,c
+   885   00098E  3203               	rrcf	(??_DAC_Write+2)^0,f,c
+   886   000990  3202               	rrcf	(??_DAC_Write+1)^0,f,c
+   887   000992                     i2u4_44:
+   888   000992  2E01               	decfsz	??_DAC_Write^0,f,c
+   889   000994  EFC6  F004         	goto	i2u4_45
+   890   000998  A002               	btfss	(??_DAC_Write+1)^0,0,c
+   891   00099A  EFD1  F004         	goto	i2u5_41
+   892   00099E  EFD3  F004         	goto	i2u5_40
+   893   0009A2                     i2u5_41:
+   894   0009A2  EFD6  F004         	goto	i2l110
+   895   0009A6                     i2u5_40:
+   896   0009A6                     
+   897                           ;hardware.c: 72:         {;hardware.c: 73:             LATBbits.LATB0 = 1;
+   898   0009A6  808A               	bsf	138,0,c	;volatile
+   899                           
+   900                           ;hardware.c: 74:         }
+   901   0009A8  EFD7  F004         	goto	i2l111
+   902   0009AC                     i2l110:
+   903                           
+   904                           ;hardware.c: 76:         {;hardware.c: 77:             LATBbits.LATB0 = 0;
+   905   0009AC  908A               	bcf	138,0,c	;volatile
+   906   0009AE                     i2l111:
+   907                           
+   908                           ;hardware.c: 81:         LATBbits.LATB1 = 1;
+   909   0009AE  828A               	bsf	138,1,c	;volatile
+   910                           
+   911                           ;hardware.c: 82:         LATBbits.LATB1 = 0;
+   912   0009B0  928A               	bcf	138,1,c	;volatile
+   913   0009B2                     
+   914                           ;hardware.c: 83:     }
+   915   0009B2  0607               	decf	DAC_Write@i^0,f,c
+   916   0009B4  BE07               	btfsc	DAC_Write@i^0,7,c
+   917   0009B6  EFE1  F004         	goto	i2u6_40
+   918   0009BA  EFDF  F004         	goto	i2u6_41
+   919   0009BE                     i2u6_41:
+   920   0009BE  EFBD  F004         	goto	i2l820
+   921   0009C2                     i2u6_40:
+   922   0009C2                     
+   923                           ;hardware.c: 86:     LATBbits.LATB2 = 1;
+   924   0009C2  848A               	bsf	138,2,c	;volatile
+   925                           
+   926                           ;hardware.c: 91:     LATBbits.LATB3 = 0;
+   927   0009C4  968A               	bcf	138,3,c	;volatile
+   928                           
+   929                           ;hardware.c: 92:     LATBbits.LATB3 = 1;
+   930   0009C6  868A               	bsf	138,3,c	;volatile
+   931   0009C8  0012               	return		;funcret
+   932   0009CA                     __end_of_DAC_Write:
+   933                           	callstack 0
+   934                           
+   935                           	psect	smallconst
+   936   000800                     __psmallconst:
+   937                           	callstack 0
+   938   000800  00                 	db	0
+   939   000801  00                 	db	0	; dummy byte at the end
+   940   000000                     
+   941                           	psect	rparam
+   942   000000                     
+   943                           	psect	temp
+   944   000021                     btemp:
+   945                           	callstack 0
+   946   000021                     	ds	1
+   947   000000                     int$flags	set	btemp
+   948   000000                     wtemp8	set	btemp+1
+   949   000000                     ttemp5	set	btemp+1
+   950   000000                     ttemp6	set	btemp+4
+   951   000000                     ttemp7	set	btemp+8
+   952                           
+   953                           	psect	config
+   954                           
+   955                           ;Config register CONFIG1L @ 0x300000
+   956                           ;	PLL Prescaler Selection bits
+   957                           ;	PLLDIV = 1, No prescale (4 MHz oscillator input drives PLL directly)
+   958                           ;	System Clock Postscaler Selection bits
+   959                           ;	CPUDIV = OSC1_PLL2, [Primary Oscillator Src: /1][96 MHz PLL Src: /2]
+   960                           ;	USB Clock Selection bit (used in Full-Speed USB mode only; UCFG:FSEN = 1)
+   961                           ;	USBDIV = 1, USB clock source comes directly from the primary oscillator block with no 
+      +                          postscale
+   962   300000                     	org	3145728
+   963   300000  00                 	db	0
+   964                           
+   965                           ;Config register CONFIG1H @ 0x300001
+   966                           ;	Oscillator Selection bits
+   967                           ;	FOSC = INTOSCIO_EC, Internal oscillator, port function on RA6, EC used by USB (INTIO)
+   968                           ;	Fail-Safe Clock Monitor Enable bit
+   969                           ;	FCMEN = OFF, Fail-Safe Clock Monitor disabled
+   970                           ;	Internal/External Oscillator Switchover bit
+   971                           ;	IESO = OFF, Oscillator Switchover mode disabled
+   972   300001                     	org	3145729
+   973   300001  08                 	db	8
+   974                           
+   975                           ;Config register CONFIG2L @ 0x300002
+   976                           ;	Power-up Timer Enable bit
+   977                           ;	PWRT = ON, PWRT enabled
+   978                           ;	Brown-out Reset Enable bits
+   979                           ;	BOR = ON, Brown-out Reset enabled in hardware only (SBOREN is disabled)
+   980                           ;	Brown-out Reset Voltage bits
+   981                           ;	BORV = 3, Minimum setting 2.05V
+   982                           ;	USB Voltage Regulator Enable bit
+   983                           ;	VREGEN = OFF, USB voltage regulator disabled
+   984   300002                     	org	3145730
+   985   300002  1E                 	db	30
+   986                           
+   987                           ;Config register CONFIG2H @ 0x300003
+   988                           ;	Watchdog Timer Enable bit
+   989                           ;	WDT = OFF, WDT disabled (control is placed on the SWDTEN bit)
+   990                           ;	Watchdog Timer Postscale Select bits
+   991                           ;	WDTPS = 0xF, unprogrammed default
+   992   300003                     	org	3145731
+   993   300003  1E                 	db	30
+   994                           
+   995                           ; Padding undefined space
+   996   300004                     	org	3145732
+   997   300004  FF                 	db	255
+   998                           
+   999                           ;Config register CONFIG3H @ 0x300005
+  1000                           ;	CCP2 MUX bit
+  1001                           ;	CCP2MX = ON, CCP2 input/output is multiplexed with RC1
+  1002                           ;	PORTB A/D Enable bit
+  1003                           ;	PBADEN = OFF, PORTB<4:0> pins are configured as digital I/O on Reset
+  1004                           ;	Low-Power Timer 1 Oscillator Enable bit
+  1005                           ;	LPT1OSC = OFF, Timer1 configured for higher power operation
+  1006                           ;	MCLR Pin Enable bit
+  1007                           ;	MCLRE = ON, MCLR pin enabled; RE3 input pin disabled
+  1008   300005                     	org	3145733
+  1009   300005  81                 	db	129
+  1010                           
+  1011                           ;Config register CONFIG4L @ 0x300006
+  1012                           ;	Stack Full/Underflow Reset Enable bit
+  1013                           ;	STVREN = ON, Stack full/underflow will cause Reset
+  1014                           ;	Single-Supply ICSP Enable bit
+  1015                           ;	LVP = OFF, Single-Supply ICSP disabled
+  1016                           ;	Dedicated In-Circuit Debug/Programming Port (ICPORT) Enable bit
+  1017                           ;	ICPRT = OFF, ICPORT disabled
+  1018                           ;	Extended Instruction Set Enable bit
+  1019                           ;	XINST = OFF, Instruction set extension and Indexed Addressing mode disabled (Legacy mo
+      +                          de)
+  1020                           ;	Background Debugger Enable bit
+  1021                           ;	DEBUG = 0x1, unprogrammed default
+  1022   300006                     	org	3145734
+  1023   300006  81                 	db	129
+  1024                           
+  1025                           ; Padding undefined space
+  1026   300007                     	org	3145735
+  1027   300007  FF                 	db	255
+  1028                           tosu	equ	0xFFF
+  1029                           tosh	equ	0xFFE
+  1030                           tosl	equ	0xFFD
+  1031                           stkptr	equ	0xFFC
+  1032                           pclatu	equ	0xFFB
+  1033                           pclath	equ	0xFFA
+  1034                           pcl	equ	0xFF9
+  1035                           tblptru	equ	0xFF8
+  1036                           tblptrh	equ	0xFF7
+  1037                           tblptrl	equ	0xFF6
+  1038                           tablat	equ	0xFF5
+  1039                           prodh	equ	0xFF4
+  1040                           prodl	equ	0xFF3
+  1041                           indf0	equ	0xFEF
+  1042                           postinc0	equ	0xFEE
+  1043                           postdec0	equ	0xFED
+  1044                           preinc0	equ	0xFEC
+  1045                           plusw0	equ	0xFEB
+  1046                           fsr0h	equ	0xFEA
+  1047                           fsr0l	equ	0xFE9
+  1048                           wreg	equ	0xFE8
+  1049                           indf1	equ	0xFE7
+  1050                           postinc1	equ	0xFE6
+  1051                           postdec1	equ	0xFE5
+  1052                           preinc1	equ	0xFE4
+  1053                           plusw1	equ	0xFE3
+  1054                           fsr1h	equ	0xFE2
+  1055                           fsr1l	equ	0xFE1
+  1056                           bsr	equ	0xFE0
+  1057                           indf2	equ	0xFDF
+  1058                           postinc2	equ	0xFDE
+  1059                           postdec2	equ	0xFDD
+  1060                           preinc2	equ	0xFDC
+  1061                           plusw2	equ	0xFDB
+  1062                           fsr2h	equ	0xFDA
+  1063                           fsr2l	equ	0xFD9
+  1064                           status	equ	0xFD8
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        0
+    BSS         10
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMRAM           94     22      32
+    BANK0           160      0       0
+    BANK1           256      0       0
+    BANK2           256      0       0
+    BANK3           256      0       0
+    BANK4           256      0       0
+    BANK5           256      0       0
+    BANK6           256      0       0
+    BANK7           256      0       0
+
+Pointer List with Targets:
+
+    None.
+
+Critical Paths under _main in COMRAM
+
+    _main->_Mesurer_Distance_Horizontal
+    _Mesurer_Distance_Horizontal->___lwdiv
+
+Critical Paths under _ISR in COMRAM
+
+    _ISR->_DAC_Write
+
+Critical Paths under _main in BANK0
+
+    None.
+
+Critical Paths under _ISR in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _ISR in BANK1
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _ISR in BANK2
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _ISR in BANK3
+
+    None.
+
+Critical Paths under _main in BANK4
+
+    None.
+
+Critical Paths under _ISR in BANK4
+
+    None.
+
+Critical Paths under _main in BANK5
+
+    None.
+
+Critical Paths under _ISR in BANK5
+
+    None.
+
+Critical Paths under _main in BANK6
+
+    None.
+
+Critical Paths under _ISR in BANK6
+
+    None.
+
+Critical Paths under _main in BANK7
+
+    None.
+
+Critical Paths under _ISR in BANK7
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 4     4      0     407
+                                             18 COMRAM     4     4      0
+                      _Init_Hardware
+        _Mesurer_Distance_Horizontal
+ ---------------------------------------------------------------------------------
+ (1) _Mesurer_Distance_Horizontal                          4     2      2     338
+                                             14 COMRAM     4     2      2
+                            ___lwdiv
+ ---------------------------------------------------------------------------------
+ (2) ___lwdiv                                              7     3      4     314
+                                              7 COMRAM     7     3      4
+ ---------------------------------------------------------------------------------
+ (1) _Init_Hardware                                        0     0      0       0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (3) _ISR                                                  0     0      0      75
+                          _DAC_Write
+ ---------------------------------------------------------------------------------
+ (4) _DAC_Write                                            7     7      0      75
+                                              0 COMRAM     7     7      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 4
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   _Init_Hardware
+   _Mesurer_Distance_Horizontal
+     ___lwdiv
+
+ _ISR (ROOT)
+   _DAC_Write
+
+ Address spaces:
+Name               Size   Autos  Total    Cost      Usage
+BIGRAM             7FF      0       0      36        0.0%
+EEDATA             100      0       0       0        0.0%
+BITBANK7           100      0       0      18        0.0%
+BANK7              100      0       0      19        0.0%
+BITBANK6           100      0       0      16        0.0%
+BANK6              100      0       0      17        0.0%
+BITBANK5           100      0       0      14        0.0%
+BANK5              100      0       0      15        0.0%
+BITBANK4           100      0       0      12        0.0%
+BANK4              100      0       0      13        0.0%
+BITBANK3           100      0       0      10        0.0%
+BANK3              100      0       0      11        0.0%
+BITBANK2           100      0       0       8        0.0%
+BANK2              100      0       0       9        0.0%
+BITBANK1           100      0       0       6        0.0%
+BANK1              100      0       0       7        0.0%
+BITBANK0            A0      0       0       4        0.0%
+BANK0               A0      0       0       5        0.0%
+BITCOMRAM           5E      0       0       0        0.0%
+COMRAM              5E     16      20       1       34.0%
+BITBIGSFRhhhl       1E      0       0      21        0.0%
+BITBIGSFRhllll      15      0       0      26        0.0%
+BITBIGSFRlllhh      12      0       0      32        0.0%
+BITBIGSFRhhhh        D      0       0      20        0.0%
+BITBIGSFRllll        D      0       0      34        0.0%
+BITBIGSFRhlllh       C      0       0      25        0.0%
+BITBIGSFRhllh        8      0       0      24        0.0%
+BITBIGSFRllh         7      0       0      31        0.0%
+BITBIGSFRlhhh        6      0       0      27        0.0%
+BITBIGSFRlhhll       5      0       0      29        0.0%
+BITBIGSFRhhl         3      0       0      22        0.0%
+BITBIGSFRlhhlh       1      0       0      28        0.0%
+BITBIGSFRlllhl       1      0       0      33        0.0%
+BITBIGSFRhlh         1      0       0      23        0.0%
+BITBIGSFRlhl         1      0       0      30        0.0%
+BIGSFR               0      0       0     200        0.0%
+BITSFR               0      0       0     200        0.0%
+SFR                  0      0       0     200        0.0%
+STACK                0      0       0       2        0.0%
+NULL                 0      0       0       0        0.0%
+ABS                  0      0      20      35        0.0%
+DATA                 0      0      20       3        0.0%
+CODE                 0      0       0       0        0.0%
+
+
+Microchip Technology PIC18 Macro Assembler V2.46 build 20240104201356 
+Symbol Table                                                                                   Wed Jun 03 16:50:16 2026
+
+       ?_Mesurer_Distance_Horizontal 000F                                   l50 0922  
+                                 l51 0910                                   l45 08F4  
+                                 l48 094C                                  l102 0A9E  
+                                l104 0AAC                                  l105 0AE4  
+                                l613 0A3C                                  l606 0A34  
+                                l860 0AB8                                  l940 09D2  
+                                l870 0AC2                                  l862 0ABA  
+                                l950 0A08                                  l942 09E4  
+                                l880 0ACC                                  l872 0AC4  
+                                l864 0ABC                                  l856 0A96  
+                                l952 0A1E                                  l944 09EC  
+                                l960 08B6                                  l890 0AE2  
+                                l882 0ACE                                  l874 0AC6  
+                                l866 0ABE                                  l858 0AB0  
+                                l954 0A26                                  l946 09F4  
+                                l938 09CA                                  l970 08D2  
+                                l962 08B8                                  l884 0ADC  
+                                l876 0AC8                                  l868 0AC0  
+                                l956 0A28                                  l948 0A02  
+                                l972 08E8                                  l964 08C0  
+                                l886 0ADE                                  l878 0ACA  
+                                l958 0A2E                                  l966 08C2  
+                                l990 0806                                  l888 0AE0  
+                                l984 0930                                  l976 0902  
+                                l968 08CE                                  l992 0812  
+                                l978 090A                                  l994 0828  
+                                l996 083E                                  l988 0802  
+                                l998 0842                                  u110 0AAC  
+                                u111 0AA8                                  u200 0A02  
+                                u201 09FE                                  u210 0A1E  
+                                u211 0A1A                                  u220 08E8  
+                                u221 08E4                                  u230 0902  
+                                u231 08FE                                  u240 091E  
+                                u241 091A                                  u250 0930  
+                                u251 092C                                  u307 08BA  
+                                u260 0828                                  u261 0824  
+                                u190 09E4                                  u270 083E  
+                                _PR2 0FCB                                  u191 09E0  
+                                u271 083A                                  u280 087A  
+                                u281 0876                                  u290 0898  
+                                u291 0894                                  _ISR 0008  
+                                wreg 0FE8                                 ?_ISR 0001  
+                               l1000 0844                                 l1010 08A0  
+                               l1002 0864                                 l1004 087A  
+                               l1012 08A8                                 l1014 08AC  
+                               l1006 0882                                 l1008 0898  
+                               i2l42 0A92                                 _TMR1 0FCE  
+                               _main 0802                                 btemp 0021  
+                               start 000E                        _Init_Hardware 0A96  
+                       ___param_bank 0000                                ??_ISR 0008  
+      ??_Mesurer_Distance_Horizontal 0011                                ?_main 0001  
+                              _CMCON 0FB4                                _T1CON 0FCD  
+                              _T2CON 0FCA                      __end_of___lwdiv 0A3E  
+                              i2l110 09AC                                i2l111 09AE  
+                              i2l112 09C8                                i2l109 09C2  
+                              i2l810 0950                                i2l820 097A  
+                              i2l812 0974                                i2l900 0A70  
+                              i2l822 09A6                                i2l814 0976  
+                              i2l902 0A76                                i2l824 09B2  
+                              i2l904 0A7E                                i2l826 09B4  
+                              i2l906 0A84                                i2l908 0A8C  
+                              i2l892 0A40                                i2l894 0A4E  
+                              i2l896 0A50                                i2l898 0A60  
+                              ttemp5 0022                                ttemp6 0025  
+                              ttemp7 0029                                status 0FD8  
+                              wtemp8 0022                    __end_of_DAC_Write 09CA  
+ Mesurer_Distance_Horizontal@timeout 0011                       ?_Init_Hardware 0001  
+                    __initialization 0AE6                         __end_of_main 08B6  
+                             ??_main 0013                        __activetblptr 0000  
+                             _ADCON1 0FC1                               i2u4_44 0992  
+                             i2u4_45 098C                               i2u5_40 09A6  
+                             i2u5_41 09A2                               i2u6_40 09C2  
+                             i2u6_41 09BE                            ??___lwdiv 000C  
+                             clear_0 0AEC                               isa$std 0001  
+                       __mediumconst 0000                           __accesstop 0060  
+            __end_of__initialization 0AF2                      ??_Init_Hardware 0008  
+                      ___rparam_used 0001                       __pcstackCOMRAM 0001  
+                     main@calcul_pr2 0015                       DAC_Write@trame 0004  
+                            i2u12_40 0A4E                              i2u12_41 0A4A  
+                            i2u13_40 0A60                              i2u13_41 0A5C  
+                            i2u14_40 0A70                              i2u14_41 0A6C  
+                         DAC_Write@i 0007                              __Hparam 0000  
+                            __Lparam 0000                            _DAC_Write 094E  
+                            ___lwdiv 09CA                      _amplitude_audio 001F  
+                       __psmallconst 0800                              __pcinit 0AE6  
+                            __ramtop 0800                              __ptext0 0802  
+                            __ptext1 08B6                              __ptext2 09CA  
+                            __ptext3 0A96                              __ptext5 094E  
+                     __pintcode_body 0A3E                 end_of_initialization 0AF2  
+                            int_func 0A3E  __end_of_Mesurer_Distance_Horizontal 094E  
+        _Mesurer_Distance_Horizontal 08B6                           ?_DAC_Write 0001  
+                            postinc0 0FEE                            _PORTCbits 0F82  
+                         _son_active 001E                            _TRISBbits 0F93  
+                          _TRISCbits 0F94                            _TRISEbits 0F96  
+                  _distance_actuelle 0017                  start_initialization 0AE6  
+                        __end_of_ISR 0A96                         ISR@etat_onde 001D  
+              __end_of_Init_Hardware 0AE6                      DAC_Write@valeur 0006  
+                        ??_DAC_Write 0001                          __pbssCOMRAM 0017  
+                   ___lwdiv@dividend 0008                            __pintcode 0008  
+                           ?___lwdiv 0008                          __smallconst 0800  
+                   ___lwdiv@quotient 000C                             _LATBbits 0F8A  
+                           _LATCbits 0F8B                             _LATEbits 0F8D  
+                           _PIE1bits 0F9D                             _PIR1bits 0F9E  
+                           _UCFGbits 0F6F                            _temps_fin 0019  
+                           _UCONbits 0F6D                         _mesure_prete 0020  
+                           __Hrparam 0000                             __Lrparam 0000  
+                    ___lwdiv@divisor 000A                      ___lwdiv@counter 000E  
+                           isa$xinst 0000                             int$flags 0021  
+                         _INTCONbits 0FF2                             intlevel2 0000  
+                       _temps_depart 001B                           _OSCCONbits 0FD3  
